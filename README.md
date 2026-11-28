@@ -70,7 +70,7 @@ agent=claude-code  # or opencode, pi, or another supported agent ID
 npx skills@latest add mattpocock/skills --global --agent "$agent" --skill grilling domain-modeling prototype
 ```
 
-Install only those upstream skills with this command. `research`, `pr`, and `handoff` share names with upstream; don't install both copies. The skills here expect this repo's versions when they call each other, and `managing-projects` covers intake evaluation, multi-issue decomposition, and prioritization so upstream `triage` and `to-tickets` aren't needed.
+Install only those upstream skills with this command. `research`, `pr`, and `handoff` share names with upstream; don't install both copies. The skills here expect this repo's versions when they call each other.
 
 #### Agent profiles
 
@@ -256,7 +256,7 @@ These skills build on [mattpocock/skills](https://github.com/mattpocock/skills) 
 
 | Area | Upstream | This repo |
 | --- | --- | --- |
-| `triage`, `to-tickets`, and `managing-projects` | `triage` moves issues and external PRs through a five-role intake state machine; `to-tickets` splits plans into tickets and stamps `ready-for-agent` by default. | `managing-projects` folds read-only issue evaluation and multi-issue decomposition into prioritization, delivery-health briefings, and implementation handoffs, using repo-defined labels and write-approval gates. |
+| Issue tracking | Separate intake and ticket-splitting workflows built around fixed triage labels. | `managing-projects` covers issue evaluation, multi-issue decomposition, prioritization, delivery-health briefings, and implementation handoffs using repo-defined labels and write-approval gates. |
 | `handoff` | Operator-invoked only. Free-form document with a suggested-skills section. | Model-invokable. Fixed skeleton, stable path `$TMPDIR/handoff/<skill>-<target>.md`, and a receiving rule that re-reads every linked tracker record before acting. |
 | `research` | One background agent writes a Markdown file in the repo. | Fans the question out to parallel `researcher` subagents, each routed to a model tier, and reports cited findings. |
 | `pr` | Summary, Evidence and Merge Danger. | Adds a Manual Testing section and an Undo field, which `orchestrating` relies on. |
@@ -290,4 +290,4 @@ GLOSSARY.md                      shared vocabulary for handoff documents and the
 
 MIT, see [`LICENSE`](LICENSE).
 
-`research`, `pr` and `handoff` are adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT, see `LICENSES/mattpocock-skills.txt`), and each carries a `metadata.upstream` entry in its frontmatter; `skills/engineering/managing-projects/ISSUE-DESCRIPTION.md` and `skills/engineering/managing-projects/DECOMPOSITION.md` also adapt issue-body and vertical-slicing guidance from upstream's `triage` and `to-tickets` skills under the same license. The `pr` summary section comes from Dex Horthy's [`show-me`](https://github.com/humanlayer/humanlayer), described in `skills/engineering/pr/CREDITS.md`.
+`research`, `pr` and `handoff` are adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT, see `LICENSES/mattpocock-skills.txt`), and each carries a `metadata.upstream` entry in its frontmatter; `skills/engineering/managing-projects/ISSUE-DESCRIPTION.md` and `skills/engineering/managing-projects/DECOMPOSITION.md` also adapt issue-body and vertical-slicing guidance from the same repository under that license. The `pr` summary section comes from Dex Horthy's [`show-me`](https://github.com/humanlayer/humanlayer), described in `skills/engineering/pr/CREDITS.md`.
