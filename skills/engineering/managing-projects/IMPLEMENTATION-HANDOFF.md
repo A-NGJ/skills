@@ -6,11 +6,11 @@ Use after the operator selects an issue to implement, either directly by issue o
 
 Review the issue body, discussion, tracker links, and relevant repo policy. Verify:
 
-- The authoritative issue body records confirmed scope and testable acceptance criteria for a code PR. Work that requires a shared-environment operation needs a separate assignment or an approved change to the completion boundary.
+- The authoritative issue body records confirmed scope and testable acceptance criteria sized for one code PR. Work that requires a shared-environment operation needs a separate assignment or an approved change to the completion boundary.
 - Implementation-blocking decisions and dependencies are resolved.
 - Necessary execution prerequisites, such as access and tooling, are available.
 
-Use existing tracker and codebase evidence; a readiness label alone does not pass. If a check fails, name the gap and the next action: resolve plausibility or redundancy gaps with read-only investigation or runtime reproduction, scope or intent gaps with an operator decision or `grill-with-research`, and dependency or prerequisite gaps by unblocking them. If confirmed requirements are missing from the body, get approval for the exact body edit before updating it. Reuse sufficient existing evidence rather than re-evaluating from scratch. Prepare the handoff only once all checks pass; `orchestrating` still runs its own setup and alignment gates.
+Use existing tracker and codebase evidence; a readiness label alone does not pass. If a check fails, name the gap and the next action: resolve plausibility or redundancy gaps with read-only investigation or runtime reproduction, scope or intent gaps with an operator decision or `grill-with-research`, clear multi-PR or wide-refactor scope by decomposing into issues, and dependency or prerequisite gaps by unblocking them. If confirmed requirements are missing from the body, get approval for the exact body edit before updating it. Reuse sufficient existing evidence rather than re-evaluating from scratch. Prepare the handoff only once all checks pass; `orchestrating` still runs its own setup and alignment gates.
 
 ## Orchestrator brief
 

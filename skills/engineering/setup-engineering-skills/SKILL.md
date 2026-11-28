@@ -28,7 +28,7 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `GLOSSARY.md` at the repo root and `docs/adr/`
 - `docs/agents/`: does this skill's prior output already exist?
 - `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
-- Is `managing-projects` or `to-tickets` installed? (a skill folder alongside this one, or in your available skills.) When either is installed on a label-capable tracker, inspect existing tracker labels (`gh label list` / `glab label list`, or ask if neither CLI is available) for workflow/readiness, category, or priority labels. Section B runs only when at least one of those skills is installed and existing workflow, category, or priority labels are present.
+- Is `managing-projects` installed? (a skill folder alongside this one, or in your available skills.) When it is installed on a label-capable tracker, inspect existing tracker labels (`gh label list` / `glab label list`, or ask if neither CLI is available) for workflow/readiness, category, or priority labels. Section B runs only when `managing-projects` is installed and existing workflow, category, or priority labels are present.
 - Is the `orchestrating` skill installed? This decides whether Section D runs. If it is, also check for a GitHub Project linked to the repo (`gh project list --owner <owner>`), existing `todo` / `in-progress` labels, and the documented branch naming and merge policy (`CONTRIBUTING.md`, `AGENTS.md`, `CLAUDE.md`, CI), plus test and check commands for Section E.
 
 ### 2. Present findings and ask
@@ -61,7 +61,7 @@ Default posture: these skills were designed for GitHub. Read the hostname in the
 
 Record the choice in `docs/agents/issue-tracker.md`. Each GitHub and GitLab template carries a **Workflow state** section: keep it only when Section D runs, and delete it otherwise.
 
-**Section B: Label vocabulary.** Skip this section entirely unless `managing-projects` or `to-tickets` is installed and exploration found existing workflow/readiness, category, or priority labels on the tracker (local-markdown trackers and trackers without those labels need no `labels.md`).
+**Section B: Label vocabulary.** Skip this section entirely unless `managing-projects` is installed and exploration found existing workflow/readiness, category, or priority labels on the tracker (local-markdown trackers and trackers without those labels need no `labels.md`).
 
 When existing labels qualify, propose documenting only the tiers found in exploration and ask the user to confirm:
 

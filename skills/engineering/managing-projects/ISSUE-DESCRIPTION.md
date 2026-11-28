@@ -2,7 +2,7 @@
 
 The issue body is the authoritative specification. Follow repository requirements and templates first. Use the default below otherwise; preserve required fields and disclaimers.
 
-Add prerequisites, open questions, coordination, or approvals only when the request or known constraints require them. Omit **Related** when there are no useful links. Preserve genuine blocking relationships when drafting or delegating issue writing, including through `to-tickets`.
+Add prerequisites, open questions, coordination, or approvals only when the request or known constraints require them. Omit **Related** when there are no useful links. Preserve genuine blocking relationships when drafting or delegating issue writing; record **Parent** and **Blocked by** in the body when the tracker has no native parent or blocking links.
 
 ## Prepare the body
 
@@ -22,6 +22,7 @@ The issue may sit in the backlog for days or weeks. The codebase will change in 
 - **Do** name specific types, function signatures, or config shapes that the agent should look for or modify
 - **Don't** reference file paths: they go stale
 - **Don't** reference line numbers
+- **Don't** inline implementation code snippets: they go stale. Exception: include trimmed decision-encoding shapes from a prototype (state machine, reducer, schema, or type shape) under **Key interfaces**, noted as coming from a prototype and stripped of file paths.
 - **Don't** assume the current implementation structure will remain the same
 
 ### Behavioral, not procedural
