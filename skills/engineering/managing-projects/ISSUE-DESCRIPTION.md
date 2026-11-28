@@ -2,23 +2,21 @@
 
 The issue body is the authoritative specification. Follow repository requirements and templates first. Use the default below otherwise; preserve required fields and disclaimers.
 
-For an external PR governed by an issue, use the issue body and link it from the PR. Without a governing issue, the PR body specifies what remains to finish or fix in the existing diff.
-
 Add prerequisites, open questions, coordination, or approvals only when the request or known constraints require them. Omit **Related** when there are no useful links. Preserve genuine blocking relationships when drafting or delegating issue writing, including through `to-tickets`.
 
 ## Prepare the body
 
-Read existing briefs and discussion for confirmed requirements. Merge them into the authoritative body within the approved write boundary before marking work ready. Present conflicts or unapproved requirements to the operator; neither silently discard them nor promote them into scope. Keep older comments as history, and add a pointer to the body when an old brief would otherwise look current.
+Read existing comments and discussion for confirmed requirements. Merge them into the authoritative body within the approved write boundary before marking work ready. Present conflicts or unapproved requirements to the operator; neither silently discard them nor promote them into scope. Keep older comments as history, and add a pointer to the body when an older comment would otherwise look like the current specification.
 
-Use caller-provided or repository issue-body guidance. The template and examples below are body drafts, not brief comments.
+Use caller-provided or repository issue-body guidance.
 
-Merge confirmed requirements into the body only after approval of the exact edit. Briefs and handoffs link to the body and carry evidence, decisions, or history rather than a second specification.
+Merge confirmed requirements into the body only after approval of the exact edit. Comments and handoffs link to the body and carry evidence, decisions, or history rather than a second specification.
 
 ## Body principles
 
 ### Durability over precision
 
-The issue may sit in `ready-for-agent` for days or weeks. The codebase will change in the meantime. Write the body so it stays useful even as files are renamed, moved, or refactored.
+The issue may sit in the backlog for days or weeks. The codebase will change in the meantime. Write the body so it stays useful even as files are renamed, moved, or refactored.
 
 - **Do** describe interfaces, types, and behavioral contracts
 - **Do** name specific types, function signatures, or config shapes that the agent should look for or modify
@@ -32,15 +30,15 @@ Describe **what** the system should do, not **how** to implement it. The agent w
 
 - **Good:** "The `SkillConfig` type should accept an optional `schedule` field of type `CronExpression`"
 - **Bad:** "Open src/types/skill.ts and add a schedule field on line 42"
-- **Good:** "When a user runs `/triage` with no arguments, they should see a summary of issues needing attention"
+- **Good:** "When a user runs `skills list` with no arguments, they should see a summary of installed skills"
 - **Bad:** "Add a switch statement in the main handler function"
 
 ### Complete acceptance criteria
 
 The agent needs to know when it's done. Every authoritative body must have concrete, testable acceptance criteria. Each criterion should be independently verifiable.
 
-- **Good:** "Running `gh issue list --label needs-triage` returns issues that have been through initial classification"
-- **Bad:** "Triage should work correctly"
+- **Good:** "Running `skills list --tag core` returns only skills carrying the `core` tag"
+- **Bad:** "Tag filtering should work correctly"
 
 ### Explicit scope boundaries
 
@@ -120,76 +118,35 @@ and append "..." to indicate truncation.
 ## Specification
 
 **Category:** enhancement
-**Summary:** Add `.out-of-scope/` directory support for tracking rejected feature requests
+**Summary:** Support optional skill deprecation notices in SKILL.md frontmatter
 
 **Current behavior:**
-When a feature request is rejected, the issue is closed with a `wontfix` label
-and a comment. There is no persistent record of the decision or reasoning.
-Future similar requests require the maintainer to recall or search for the
-prior discussion.
+Deprecated skills can only be removed outright or noted in prose inside the
+skill body. Callers and CLI listings have no structured way to surface a
+deprecation warning or replacement skill before removal.
 
 **Desired behavior:**
-Rejected feature requests should be documented in `.out-of-scope/<concept>.md`
-files that capture the decision, reasoning, and links to all issues that
-requested the feature. When triaging new issues, these files should be
-checked for matches.
+Skills may declare an optional `deprecated` frontmatter entry naming the reason
+and an optional replacement skill. Listing and loading a deprecated skill
+surfaces a warning while continuing to load the skill.
 
 **Key interfaces:**
-- Markdown file format in `.out-of-scope/`: each file should have a
-  `# Concept Name` heading, a `**Decision:**` line, a `**Reason:**` line,
-  and a `**Prior requests:**` list with issue links
-- The triage workflow should read all `.out-of-scope/*.md` files early
-  and match incoming issues against them by concept similarity
+- The `SkillMetadata` type: add an optional `deprecated` field carrying a
+  reason string and optional `replacement` skill name
+- Frontmatter parsing and `skills list` output formatting: read `deprecated`
+  and emit a single warning on load without failing
 
 **Acceptance criteria:**
-- [ ] Closing a feature as wontfix creates/updates a file in `.out-of-scope/`
-- [ ] The file includes the decision, reasoning, and link to the closed issue
-- [ ] If a matching `.out-of-scope/` file already exists, the new issue is
-      appended to its "Prior requests" list rather than creating a duplicate
-- [ ] During triage, existing `.out-of-scope/` files are checked and surfaced
-      when a new issue matches a prior rejection
+- [ ] Skills without `deprecated` frontmatter behave identically to today
+- [ ] Frontmatter with `deprecated` populates `SkillMetadata.deprecated`
+- [ ] `skills list` marks deprecated entries with their reason and replacement
+      when present
+- [ ] Loading a deprecated skill emits one warning and still returns the skill
 
 **Out of scope:**
-- Automated matching (human confirms the match)
-- Reopening previously rejected features
-- Bug reports (only enhancement rejections go to `.out-of-scope/`)
-```
-
-### Good body specification (PR)
-
-For a PR without a governing issue, "Current behavior" describes the state of the diff, and the PR body asks the agent to finish or fix it rather than build from scratch. With a governing issue, put the requirements in that issue's body instead.
-
-```markdown
-## Specification
-
-**Category:** enhancement
-**Summary:** Finish the contributor's `--json` output flag for `triage list`
-
-**Current behavior:**
-The PR adds a `--json` flag that serializes the issue list to JSON. The happy
-path works and the diff matches the project's command structure. Two gaps
-remain: errors are still printed as human text (not JSON), and the new flag has
-no test coverage.
-
-**Desired behavior:**
-With `--json`, all output (including errors) is well-formed JSON on stdout,
-and the command's exit codes are unchanged. The existing human-readable output
-is untouched when the flag is absent.
-
-**Key interfaces:**
-- The command's error path should emit `{ "error": string }` under `--json`
-  instead of the plain-text error
-- Reuse the existing serializer the PR already added; don't introduce a second
-
-**Acceptance criteria:**
-- [ ] `triage list --json` emits valid JSON for both success and error cases
-- [ ] Exit codes match the non-JSON command
-- [ ] A test covers the `--json` success output and one error case
-- [ ] Default (non-JSON) output is byte-for-byte unchanged
-
-**Out of scope:**
-- Adding `--json` to any other command
-- Changing the JSON shape of the success payload the PR already defined
+- Removing deprecated skills automatically
+- Versioned sunset dates
+- Blocking invocation of deprecated skills
 ```
 
 ### Bad body specification
@@ -197,20 +154,20 @@ is untouched when the flag is absent.
 ```markdown
 ## Specification
 
-**Summary:** Fix the triage bug
+**Summary:** Fix the loader bug
 
 **What to do:**
-The triage thing is broken. Look at the main file and fix it.
+The skill loader is broken. Look at the main file and fix it.
 The function around line 150 has the issue.
 
 **Files to change:**
-- src/triage/handler.ts (line 150)
+- src/loader/handler.ts (line 150)
 - src/types.ts (line 42)
 ```
 
 This is bad because:
 - No category
-- Vague description ("the triage thing is broken")
+- Vague description ("the skill loader is broken")
 - References file paths and line numbers that will go stale
 - No acceptance criteria
 - No scope boundaries

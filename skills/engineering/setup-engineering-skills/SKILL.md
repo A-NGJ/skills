@@ -10,7 +10,7 @@ Scaffold the per-repo configuration that the engineering skills assume:
 
 - **Project context**: a short description in the repo's root agent instruction file, alongside the policy links
 - **Issue tracker**: where issues live (GitHub by default; local markdown is also supported out of the box)
-- **Labels**: the strings used for the five canonical triage roles, plus any category or priority labels this repo's tracker already carries
+- **Labels**: any workflow, category, or priority labels this repo's tracker already carries
 - **Domain docs**: where `GLOSSARY.md` and ADRs live, and the consumer rules for reading them (single-GLOSSARY only — this variant has no map layout)
 - **Verification**: the test and check commands agents run, when `orchestrating` is installed
 
@@ -28,15 +28,14 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `GLOSSARY.md` at the repo root and `docs/adr/`
 - `docs/agents/`: does this skill's prior output already exist?
 - `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
-- Existing tracker labels (`gh label list` / `glab label list`, or ask if neither CLI is available): do labels beyond the five triage roles already exist — a bug/enhancement/decision-style category split, or a priority scale? Their presence decides whether Section B offers those extra tiers.
-- Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.) This decides whether Section B runs at all.
+- Is `managing-projects` or `to-tickets` installed? (a skill folder alongside this one, or in your available skills.) When either is installed on a label-capable tracker, inspect existing tracker labels (`gh label list` / `glab label list`, or ask if neither CLI is available) for workflow/readiness, category, or priority labels. Section B runs only when at least one of those skills is installed and existing workflow, category, or priority labels are present.
 - Is the `orchestrating` skill installed? This decides whether Section D runs. If it is, also check for a GitHub Project linked to the repo (`gh project list --owner <owner>`), existing `todo` / `in-progress` labels, and the documented branch naming and merge policy (`CONTRIBUTING.md`, `AGENTS.md`, `CLAUDE.md`, CI), plus test and check commands for Section E.
 
 ### 2. Present findings and ask
 
 Summarise what's present and what's missing. Then take the sections in order. One section, one answer, then the next.
 
-Lead each section with the recommended answer so the user can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip the section entirely when exploration already settled it (Section B when `triage` isn't installed).
+Lead each section with the recommended answer so the user can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip the section entirely when exploration already settled it (Section B when no existing tracker labels warrant it).
 
 **Project context.** Before Section A, ask these three questions one at a time, leading each with an answer suggested by repository evidence. Ask the user to confirm or correct it; where the repo leaves a gap, ask rather than inventing an answer.
 
@@ -60,22 +59,21 @@ Default posture: these skills were designed for GitHub. Read the hostname in the
 - **Local markdown**: issues live as files under `.scratch/<feature>/` in this repo (good for solo projects or repos without a remote)
 - **Other** (Jira, Linear, etc.): ask the user to describe the workflow in one paragraph; the skill will record it as freeform prose
 
-Record the choice in `docs/agents/issue-tracker.md`. The GitHub and GitLab templates carry a "PRs as a request surface" flag, defaulted **off**. Leave it off and don't raise it: a user who wants external PRs in the triage queue can flip the flag in the file later. Each template also carries a **Workflow state** section: keep it only when Section D runs, and delete it otherwise.
+Record the choice in `docs/agents/issue-tracker.md`. Each GitHub and GitLab template carries a **Workflow state** section: keep it only when Section D runs, and delete it otherwise.
 
-**Section B: Label vocabulary.** Skip this section entirely if the `triage` skill isn't installed (exploration told you), since an uninstalled skill needs no labels.
+**Section B: Label vocabulary.** Skip this section entirely unless `managing-projects` or `to-tickets` is installed and exploration found existing workflow/readiness, category, or priority labels on the tracker (local-markdown trackers and trackers without those labels need no `labels.md`).
 
-If it is installed, first ask about the triage roles:
+When existing labels qualify, propose documenting only the tiers found in exploration and ask the user to confirm:
 
-> Do you want to keep the default triage labels? (recommended: **yes**)
+> Document the existing tracker labels in `docs/agents/labels.md`? (recommended: **yes**)
 
-The defaults are the five canonical roles, each label string equal to its name: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. On **yes**, write them as-is. Only if the user says no, usually because their tracker already uses other names (e.g. `bug:triage` for `needs-triage`), collect the overrides so `triage` applies existing labels instead of creating duplicates.
+Include only tiers the tracker already carries:
 
-Then, only if exploration found labels beyond the five roles, offer to document them as additional tiers rather than inventing new ones:
+- **Workflow / readiness tier** (what stage or readiness an issue has): intake, waiting-for-info, agent-ready, human-only, or wontfix-style labels the tracker already uses, with their operational meanings.
+- **Category tier** (what kind of work): `bug`/`enhancement`-style labels, alongside a `decision` entry when the tracker uses decision tickets — issues resolved by choosing an answer, not by shipping a deliverable.
+- **Priority tier** (how urgent): the tracker's existing priority scale and ordering (noting any unassessed sentinel such as `p0` meaning "not yet assessed" rather than "most urgent").
 
-- **Category tier** (what kind of work): if `bug`/`enhancement`-style labels exist, offer to record them alongside a `decision` role for decision tickets — issues resolved by choosing an answer, not by shipping a deliverable.
-- **Priority tier** (how urgent): if a priority scale exists (Linear-style or otherwise), offer to record it as `p0`–`p4`, where `p0` means "not yet assessed" rather than "most urgent."
-
-If neither tier's labels exist in the tracker, skip both silently — don't create labels the repo doesn't use.
+Omit any tier whose labels don't exist in the tracker — don't invent labels the repo doesn't use.
 
 **Section C: Domain docs.** Single-GLOSSARY only: one `GLOSSARY.md` + `docs/adr/` at the repo root. Write it without asking — this variant of the skill has no multi-GLOSSARY or map layout to offer.
 
@@ -93,7 +91,7 @@ Show the user a draft of:
 
 - The `## Project` section, or the existing description to keep, including any proposed move or consolidation
 - The `## Agent skills` block to add to the same `CLAUDE.md` / `AGENTS.md` (see step 4 for selection rules)
-- The contents of `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, `docs/agents/labels.md` (only when `triage` is installed), and `docs/agents/verification.md` (only when `orchestrating` is installed)
+- The contents of `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, `docs/agents/labels.md` (only when Section B ran and was confirmed), and `docs/agents/verification.md` (only when `orchestrating` is installed)
 
 Let them edit before writing.
 
@@ -141,14 +139,14 @@ Single-GLOSSARY (`GLOSSARY.md` and `docs/adr/` at root). See `docs/agents/domain
 Targeted, full-suite, and static-check commands. See `docs/agents/verification.md`.
 ```
 
-Include the `### Labels` sub-block, and write `docs/agents/labels.md`, only when `triage` is installed and Section B ran. When it isn't, both are omitted. Include the `### Verification` sub-block, and write `docs/agents/verification.md`, only when `orchestrating` is installed and Section E ran.
+Include the `### Labels` sub-block, and write `docs/agents/labels.md`, only when Section B ran and was confirmed. When it didn't, both are omitted. Include the `### Verification` sub-block, and write `docs/agents/verification.md`, only when `orchestrating` is installed and Section E ran.
 
 Then write the docs files using the seed templates in this skill folder as a starting point:
 
 - [issue-tracker-github.md](./issue-tracker-github.md): GitHub or GitHub Enterprise Server issue tracker (substitute the captured hostname if Enterprise)
 - [issue-tracker-gitlab.md](./issue-tracker-gitlab.md): GitLab issue tracker
 - [issue-tracker-local.md](./issue-tracker-local.md): local-markdown issue tracker
-- [labels.md](./labels.md): label mapping — triage roles always; category and priority tiers only if Section B found and confirmed them
+- [labels.md](./labels.md): label mapping — include only the workflow, category, and priority tiers confirmed in Section B
 - [domain.md](./domain.md): domain doc consumer rules, single-GLOSSARY layout
 - [verification.md](./verification.md): verification commands, only when Section E ran
 

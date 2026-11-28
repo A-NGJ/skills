@@ -70,7 +70,7 @@ agent=claude-code  # or opencode, pi, or another supported agent ID
 npx skills@latest add mattpocock/skills --global --agent "$agent" --skill grilling domain-modeling prototype
 ```
 
-Install only those upstream skills with this command. `triage`, `to-tickets`, `research`, `pr`, and `handoff` share names with upstream; don't install both copies. The skills here expect this repo's versions when they call each other. For a selective install, include `triage` alongside `managing-projects` for its shared tracker references; `triage` does not require `managing-projects`.
+Install only those upstream skills with this command. `to-tickets`, `research`, `pr`, and `handoff` share names with upstream; don't install both copies. The skills here expect this repo's versions when they call each other, and `managing-projects` covers intake evaluation alongside prioritization so upstream `triage` isn't needed.
 
 #### Agent profiles
 
@@ -138,21 +138,21 @@ Expect a step-by-step example that shows why Git reports both kinds of changes a
 
 - **Clarify an idea before writing code.** [`grill-with-research`](skills/productivity/grill-with-research/SKILL.md) turns a rough idea into a scoped task with testable acceptance criteria. Use [`roast-me`](skills/productivity/roast-me/SKILL.md) to challenge the choices behind an existing design.
 - **Make a focused, reviewable change.** [`clinical-change`](skills/productivity/clinical-change/SKILL.md) keeps the diff focused, [`commit`](skills/engineering/commit/SKILL.md) splits work into atomic commits, and [`pr`](skills/engineering/pr/SKILL.md) writes the pull request body.
-- **Evaluate incoming work.** [`triage`](skills/engineering/triage/SKILL.md) verifies issues and external PRs and determines their triage state. [`to-tickets`](skills/engineering/to-tickets/SKILL.md) splits a plan into issues with dependencies.
-- **Decide what to work on next.** [`managing-projects`](skills/engineering/managing-projects/SKILL.md) ranks next actions against competing priorities.
+- **Break a plan into issues.** [`to-tickets`](skills/engineering/to-tickets/SKILL.md) splits a plan into tracer-bullet issues with dependencies.
+- **Evaluate incoming work and decide what's next.** [`managing-projects`](skills/engineering/managing-projects/SKILL.md) assesses issues, manages dependencies and duplicates, and ranks next actions against competing priorities.
 - **Run an issue through implementation and review.** [`orchestrating`](skills/engineering/orchestrating/SKILL.md) takes one issue to a pull request. If you're moving between sessions yourself, use [`handoff`](skills/productivity/handoff/SKILL.md).
 
 See the [skill reference](#skill-reference) for the full list. Some workflows need [companion skills](#companion-skills).
 
 ## Issue-tracker setup
 
-Run [`setup-engineering-skills`](skills/engineering/setup-engineering-skills/SKILL.md) once in the project where you'll use `orchestrating`, `managing-projects`, `triage`, or `to-tickets`. GitHub uses `gh`, GitLab uses `glab`, and a local Markdown tracker under `.scratch/` needs neither tracker CLI.
+Run [`setup-engineering-skills`](skills/engineering/setup-engineering-skills/SKILL.md) once in the project where you'll use `orchestrating`, `managing-projects`, or `to-tickets`. GitHub uses `gh`, GitLab uses `glab`, and a local Markdown tracker under `.scratch/` needs neither tracker CLI.
 
 Use `/setup-engineering-skills` in Claude Code, `/skill:setup-engineering-skills` in Pi, or ask your coding agent to load `setup-engineering-skills` by name. The skill proposes a project description based on the repo and asks you to confirm the setup before writing:
 
 - Project context and links to policy in the root `AGENTS.md` or `CLAUDE.md`.
 - `docs/agents/issue-tracker.md` and `docs/agents/domain.md` for the tracker and domain docs.
-- `docs/agents/labels.md` if `triage` is installed, and `docs/agents/verification.md` if `orchestrating` is installed.
+- `docs/agents/labels.md` when `managing-projects` or `to-tickets` is installed and the tracker already carries workflow, category, or priority labels, and `docs/agents/verification.md` if `orchestrating` is installed.
 
 With `orchestrating` installed, setup adds a **Workflow state** section to `docs/agents/issue-tracker.md`. `orchestrating` won't start without it: it needs to know how to move issues through the project's workflow and how to name issue branches.
 
@@ -227,8 +227,7 @@ Skills are grouped by who they serve. Within each group, **operator-invoked** sk
 
 **Model-invoked**
 
-- **[managing-projects](skills/engineering/managing-projects/SKILL.md)**: Ranks priorities, manages dependencies and duplicates, and prepares a handoff for work the operator chooses to start.
-- **[triage](skills/engineering/triage/SKILL.md)**: Evaluates issues and external PRs and prepares them for the appropriate triage state. Hands off an issue for implementation only on explicit request.
+- **[managing-projects](skills/engineering/managing-projects/SKILL.md)**: Evaluates issues, ranks priorities, manages dependencies and duplicates, and prepares a handoff for work the operator chooses to start.
 - **[to-tickets](skills/engineering/to-tickets/SKILL.md)**: Splits a plan into tracer-bullet issues with blocking edges.
 
 ### Productivity
@@ -250,7 +249,7 @@ Skills are grouped by who they serve. Within each group, **operator-invoked** sk
 Use only the steps that fit your work:
 
 ```text
-grill-with-research -> triage / to-tickets -> managing-projects -> orchestrating -> pull request
+grill-with-research -> to-tickets -> managing-projects -> orchestrating -> pull request
 ```
 
 ## How this differs from Matt's skills
@@ -259,7 +258,8 @@ These skills build on [mattpocock/skills](https://github.com/mattpocock/skills) 
 
 | Area | Upstream | This repo |
 | --- | --- | --- |
-| `triage`, `to-tickets` | Operator-invoked only. | Model-invokable, so `managing-projects` can call them. |
+| `to-tickets` | Operator-invoked only; stamps triage labels by default. | Model-invokable, using policy-defined labels only when the repo carries them. |
+| `triage` and `managing-projects` | `triage` moves issues and external PRs through a five-role intake state machine. | `managing-projects` folds read-only issue evaluation into prioritization, delivery-health briefings, and implementation handoffs, using repo-defined labels. |
 | `handoff` | Operator-invoked only. Free-form document with a suggested-skills section. | Model-invokable. Fixed skeleton, stable path `$TMPDIR/handoff/<skill>-<target>.md`, and a receiving rule that re-reads every linked tracker record before acting. |
 | `research` | One background agent writes a Markdown file in the repo. | Fans the question out to parallel `researcher` subagents, each routed to a model tier, and reports cited findings. |
 | `pr` | Summary, Evidence and Merge Danger. | Adds a Manual Testing section and an Undo field, which `orchestrating` relies on. |
@@ -293,4 +293,4 @@ GLOSSARY.md                      shared vocabulary for handoff documents and the
 
 MIT, see [`LICENSE`](LICENSE).
 
-`triage`, `to-tickets`, `research`, `pr` and `handoff` are adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT, see `LICENSES/mattpocock-skills.txt`). Each carries a `metadata.upstream` entry in its frontmatter. The `pr` summary section comes from Dex Horthy's [`show-me`](https://github.com/humanlayer/humanlayer), described in `skills/engineering/pr/CREDITS.md`.
+`to-tickets`, `research`, `pr` and `handoff` are adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT, see `LICENSES/mattpocock-skills.txt`), and each carries a `metadata.upstream` entry in its frontmatter; `skills/engineering/managing-projects/ISSUE-DESCRIPTION.md` also adapts issue-body guidance from upstream's `triage` skill under the same license. The `pr` summary section comes from Dex Horthy's [`show-me`](https://github.com/humanlayer/humanlayer), described in `skills/engineering/pr/CREDITS.md`.

@@ -28,10 +28,6 @@ _Avoid_: task list, breakdown
 One ordered unit of an implementation plan, implemented by a fresh implementation specialist session on the shared issue branch.
 _Avoid_: subtask, phase
 
-**Agent brief**:
-A tracker comment linking an agent to the authoritative issue or PR body and summarizing verification evidence and constraints.
-_Avoid_: spec comment, ticket brief
-
 **Converged summary**:
 The record of a finished grill-with-research session: destination, decisions, scope, and testable acceptance criteria for one work item.
 _Avoid_: final summary, grill-with-research output

@@ -1,34 +1,29 @@
 # Labels
 
-## Triage Labels
+<!--
+Include only the tiers and rows below that already exist in this repo's issue tracker. Delete any tier the repo doesn't use rather than leaving it empty — an undocumented or placeholder tier is a label a skill might invent by mistake.
+-->
 
-The skills speak in terms of five canonical triage roles. This table maps those roles to the actual label strings used in this repo's issue tracker.
+## Workflow Labels
+
+Readiness and intake labels used in this repo's issue tracker, with their operational meanings.
 
 | Label in our tracker | Meaning                                  |
 | --------------------- | ----------------------------------------- |
-| `needs-triage`         | Maintainer needs to evaluate this issue  |
-| `needs-info`           | Waiting on reporter for more information |
-| `ready-for-agent`      | Fully specified, ready for an AFK agent  |
-| `ready-for-human`      | Requires human implementation            |
-| `wontfix`              | Will not be actioned                     |
-
-When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the corresponding label string from this table.
-
-Edit the right-hand column to match whatever vocabulary you actually use.
-
-<!--
-Only include the tiers below if this repo's tracker already carries labels beyond the five triage roles above. Delete a tier entirely rather than leaving it empty — a category or priority split the repo doesn't use is a label a skill might invent by mistake.
--->
+| `needs-info`          | Waiting on reporter for more information |
+| `ready-for-agent`     | Fully specified, ready for an AFK agent  |
+| `ready-for-human`     | Requires human implementation            |
+| `wontfix`             | Will not be actioned                     |
 
 ## Category Labels
 
-Every triaged issue pairs a state role (above) with exactly one category role. Category answers "what kind of work is this"; state answers "what stage is it at".
+Category answers "what kind of work is this".
 
 | Label in our tracker | Meaning                                                                                        |
 | --------------------- | ------------------------------------------------------------------------------------------------ |
 | `bug`                  | Something is broken                                                                             |
 | `enhancement`          | New feature or improvement                                                                       |
-| `decision`             | A decision ticket: resolved by choosing an answer, not by shipping a deliverable. Pairs with a state role rather than driving implementation. |
+| `decision`             | A decision ticket: resolved by choosing an answer, not by shipping a deliverable. |
 
 ## Priority Labels
 

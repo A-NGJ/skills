@@ -1,6 +1,6 @@
 # Implementation handoff
 
-Use after the operator selects an issue to implement, either directly during triage or after project prioritization. A ready state alone is not a request to start.
+Use after the operator selects an issue to implement, either directly by issue or after prioritization. A readiness label alone is not a request to start.
 
 ## Preflight
 
@@ -10,7 +10,7 @@ Review the issue body, discussion, tracker links, and relevant repo policy. Veri
 - Implementation-blocking decisions and dependencies are resolved.
 - Necessary execution prerequisites, such as access and tooling, are available.
 
-Use existing triage or other evidence; a readiness label alone does not pass. If a check fails, name the gap and the next action: resolve evaluation or verification gaps through triage, scope or intent gaps with an operator decision, and dependency or prerequisite gaps by unblocking them. If confirmed requirements are missing from the body, get approval for the exact body edit before updating it. Do not repeat full triage when existing evidence suffices. Prepare the handoff only once all checks pass; `orchestrating` still runs its own setup and alignment gates.
+Use existing tracker and codebase evidence; a readiness label alone does not pass. If a check fails, name the gap and the next action: resolve plausibility or redundancy gaps with read-only investigation or runtime reproduction, scope or intent gaps with an operator decision or `grill-with-research`, and dependency or prerequisite gaps by unblocking them. If confirmed requirements are missing from the body, get approval for the exact body edit before updating it. Reuse sufficient existing evidence rather than re-evaluating from scratch. Prepare the handoff only once all checks pass; `orchestrating` still runs its own setup and alignment gates.
 
 ## Orchestrator brief
 

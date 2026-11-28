@@ -20,7 +20,7 @@ You are the orchestrator for the one issue the operator named. You run a tight p
 
 ## Alignment gate
 
-Run once per issue. Read the issue's comments for an **Alignment gate — confirmed** record or an upstream confirmed-design record: a grilling, grill-with-research, or triage comment that names the operator's approval of the design. Check an upstream record against the issue's current acceptance criteria; a mismatch counts as no record. On later runs of the same issue, reuse that understanding; changes go through **Operator in the loop**.
+Run once per issue. Read the issue's comments for an **Alignment gate — confirmed** record or an upstream confirmed-design record: a grilling, grill-with-research, or managing-projects comment that names the operator's approval of the design. Check an upstream record against the issue's current acceptance criteria; a mismatch counts as no record. On later runs of the same issue, reuse that understanding; changes go through **Operator in the loop**.
 
 With no confirmed record, complete [ALIGNMENT.md](ALIGNMENT.md). The gate is complete when the confirmed understanding is recorded in the issue; when an upstream record is reused, post no second comment. Retain the record's link for specialists and reviewers.
 
