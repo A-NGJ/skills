@@ -15,10 +15,8 @@
     <path d="M936 190h-46l-29 14h-61m136-29h-65l-30 14h-58" stroke="#8ce6cd"/>
   </g>
   <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
-    <text x="480" y="109" font-size="58" font-weight="700" fill="#f5f7ff"><tspan fill="none">S</tspan><tspan dx="8">kills for Staying in Charge</tspan></text>
+    <text x="480" y="109" font-size="58" font-weight="700" fill="#f5f7ff">Skills for Staying in Charge</text>
     <text x="480" y="158" font-size="35" font-weight="600" fill="#b3eadb">Sharper Plans. Smaller Diffs. Less Babysitting.</text>
   </g>
-  <g transform="translate(98.9 68.6) scale(1.25)" fill="#b3eadb">
-    <rect width="32" height="4"/><rect y="7" width="17" height="4"/><rect y="14" width="32" height="4"/><rect x="15" y="21" width="17" height="4"/><rect y="28" width="32" height="4"/>
-  </g>
+  <text x="936" y="56" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" text-anchor="end" fill="#b3eadb">S</text>
 </svg>
