@@ -157,7 +157,7 @@ With `orchestrating` installed, setup adds a **Workflow state** section to `docs
 
 ## Delegation and model routing
 
-`orchestrating`, `research`, and delegated investigation in `managing-projects` need agent profiles and a `.model-routing` file.
+Every subagent dispatch needs an agent profile and a valid route in `.model-routing`, including read-only fact lookups.
 
 ### Agents
 
@@ -173,7 +173,7 @@ Routed dispatch requires explicit model selection for each call, even when an ag
 
 ### Model routing
 
-[`model-routing`](skills/engineering/model-routing/SKILL.md) picks the lowest tier that can do the work and explains when a higher tier is needed. Reviewers must meet a minimum tier based on the work they're reviewing. If a required route is missing or invalid, dispatch stops rather than silently falling back. A single ad-hoc read-only fact lookup can omit the model override if the project has no `.model-routing`.
+[`model-routing`](skills/engineering/model-routing/SKILL.md) picks the lowest tier that can do the work and explains when a higher tier is needed. Reviewers must meet a minimum tier based on the work they're reviewing. If a required route is missing or invalid, dispatch stops until you configure it.
 
 Configure `.model-routing` at the repository's main checkout as a JSON map from agent IDs to `fast`, `standard` and `deep` model references. The model references below are placeholders; agent IDs and reference syntax must match your runtime:
 
