@@ -195,7 +195,7 @@ Pi's skill loader does not provide subagents; follow the [Pi agent profile insta
 
 Use `pi --list-models` to find available `provider/id` values for `.model-routing` in the **project you're working on**. See [Pi dispatch](skills/engineering/model-routing/PI.md) for how the coordinator passes the selected model and uses the existing issue worktree.
 
-The bundled Pi researcher has file tools only. The coordinator gathers web, git or authenticated evidence within the approved read boundary and passes a sanitized file when needed. The Pi reviewer has a shell to run tests, so its read-only review contract is an instruction, not an OS sandbox. Keep `pi-subagents` artifacts out of the issue worktree (`artifactDir: "session"`, the default) so orchestration's clean-worktree checks pass.
+The bundled Pi researcher reads files, inspects git history via the bundled `git_read` extension, and uses `web_search`/`url_context` (from `pi-web-search`) or `marketplace_web_search` when those extensions are installed. For authenticated APIs or private tracker records, the coordinator gathers evidence within the approved read boundary and passes a sanitized file when needed. The Pi reviewer has a shell to run tests, so its read-only review contract is an instruction, not an OS sandbox. Keep `pi-subagents` artifacts out of the issue worktree (`artifactDir: "session"`, the default) so orchestration's clean-worktree checks pass.
 
 ## Installation reference
 
@@ -278,6 +278,7 @@ claude-code/agents/              Claude Code subagent profiles
 opencode/agents/                 OpenCode subagent profiles
 pi/agents/                       Pi subagent profiles
                                  Keep role instructions in sync across all three directories.
+pi/extensions/                   Pi extensions (read-only git_read tool for researcher)
 package.json                    Pi package manifest
 skills/engineering/setup-engineering-skills/
                                  templates for GitHub, GitLab and local trackers, labels and domain docs
