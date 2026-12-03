@@ -1,9 +1,6 @@
 {
   "name": "@a-ngj/skills",
   "private": true,
-  "scripts": {
-    "check": "node scripts/check.mjs"
-  },
   "keywords": ["pi-package"],
   "pi": {
     "skills": ["./skills/engineering", "./skills/productivity"],
