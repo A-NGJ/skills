@@ -169,7 +169,7 @@ Routed dispatch requires explicit model selection for each call, even when an ag
 | --- | --- | --- |
 | `implementation-specialist` | Plan mode reads only and returns an implementation plan; step mode edits and commits one step in the issue worktree. Cannot dispatch other agents. | `orchestrating` |
 | `reviewer` | Read-only. Returns `Accepted`, `Changes Required`, or `Needs clarification`. | `orchestrating` |
-| `researcher` | Read-only. Reads files, git history and the web. | `research`, `managing-projects` |
+| `researcher` | Read-only. Reads files and, where supported, git history and the web. | `research`, `managing-projects` |
 
 ### Model routing
 
@@ -195,7 +195,7 @@ Pi's skill loader does not provide subagents; follow the [Pi agent profile insta
 
 Use `pi --list-models` to find available `provider/id` values for `.model-routing` in the **project you're working on**. See [Pi dispatch](skills/engineering/model-routing/PI.md) for how the coordinator passes the selected model and uses the existing issue worktree.
 
-The Pi researcher reads files and inspects committed Git history with the bundled `git_read` extension. For public web evidence, install `pi-web-search` for supported providers (`pi install npm:pi-web-search`), or load an AI Marketplace extension that provides `marketplace_web_search`. Verify that the child has the tool and a compatible model before delegating; the profile's allowlist does not install tools. For authenticated APIs or private tracker records, the coordinator gathers evidence within the approved read boundary and passes a sanitized file when needed. The Pi reviewer has a shell to run tests, so its read-only review contract is an instruction, not an OS sandbox. Keep `pi-subagents` artifacts out of the issue worktree (`artifactDir: "session"`, the default) so orchestration's clean-worktree checks pass.
+The Pi researcher reads files. For public web evidence, install `pi-web-search` for supported providers (`pi install npm:pi-web-search`). Verify that the child has the tool and a compatible model before delegating; the profile's allowlist does not install tools. For authenticated APIs or private tracker records, the coordinator gathers evidence within the approved read boundary and passes a sanitized file when needed. The Pi reviewer has a shell to run tests, so its read-only review contract is an instruction, not an OS sandbox. Keep `pi-subagents` artifacts out of the issue worktree (`artifactDir: "session"`, the default) so orchestration's clean-worktree checks pass.
 
 ## Installation reference
 
@@ -278,7 +278,6 @@ claude-code/agents/              Claude Code subagent profiles
 opencode/agents/                 OpenCode subagent profiles
 pi/agents/                       Pi subagent profiles
                                  Keep role instructions in sync across all three directories.
-pi/extensions/                   Pi extensions (read-only git_read tool for researcher)
 package.json                    Pi package manifest
 skills/engineering/setup-engineering-skills/
                                  templates for GitHub, GitLab and local trackers, labels and domain docs
