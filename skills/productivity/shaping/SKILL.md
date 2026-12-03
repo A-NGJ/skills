@@ -25,8 +25,8 @@ After about six rounds, offer to pause with a progress summary; the operator may
 
 ## Research
 
-1. Resolve single-source facts directly or with one read-only subagent lookup.
-2. For substantive multi-question investigations, propose the decision-linked question list in the current round and wait for approval.
+1. Resolve straightforward facts directly. For a bounded fact that calls for exploration, use `model-routing`'s ad-hoc read-only lookup exception and check the researcher's source access before sending one question. If delegation is unavailable, inspect the fact directly.
+2. For substantive investigations, propose the decision-linked question list in the current round and wait for approval.
 3. Check delegation prerequisites before choosing that path: valid assignment-specific routing configuration, an available researcher profile with usable source access, and runtime support for explicit model selection.
    - **Available:** load `research` with the already-approved list and access boundary; that approval satisfies its question-list approval step, while changed scope needs fresh approval. Actual dispatches must pass `model-routing` and research's Capability check.
    - **Absent or invalid:** report the limitation and perform the approved read-only investigation in-session instead.
