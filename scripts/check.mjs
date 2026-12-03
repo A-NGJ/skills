@@ -90,7 +90,8 @@ for (const rel of piManifestPaths) {
 	}
 }
 
-// 2. Validate skills frontmatter
+// 2. Validate skills frontmatter. Start with the declared upstream companions.
+const skillNames = new Set(["grilling", "domain-modeling", "prototype", "grill-with-docs"]);
 for (const group of ["engineering", "productivity", "in-progress"]) {
 	const groupDir = path.join(ROOT, "skills", group);
 	if (!fs.existsSync(groupDir)) continue;
@@ -116,6 +117,8 @@ for (const group of ["engineering", "productivity", "in-progress"]) {
 		if (!fields.get("description")) {
 			fail(`Missing description in ${path.relative(ROOT, skillFile)}`);
 		}
+		if (skillNames.has(entry.name)) fail(`Duplicate skill name: ${entry.name}`);
+		skillNames.add(entry.name);
 	}
 }
 
@@ -182,6 +185,9 @@ for (const file of authoredFiles) {
 
 	if (!file.endsWith(".md")) continue;
 	const stripped = stripFencedCode(content);
+	for (const [, name] of stripped.matchAll(/\bload (?:the )?`([a-z][a-z0-9-]*)`/gi)) {
+		if (!skillNames.has(name)) fail(`${rel}: loads unknown skill "${name}"`);
+	}
 	const linkRegex = /\[[^\]]*]\(([^)]+)\)/g;
 	for (const match of stripped.matchAll(linkRegex)) {
 		const rawTarget = match[1].trim().replace(/^<|>$/g, "");
