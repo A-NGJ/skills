@@ -1,10 +1,10 @@
 # Tracker integration
 
-Optional issue context, publication, and handoffs for `grill-with-research`.
+Optional issue context, publication, and handoffs for `shaping`.
 
 ## Issue input
 
-Read the issue's body, comments, sub-issues, dependencies, and linked branch. Its original purpose bounds the destination; resume from an earlier grill-with-research summary comment when one exists.
+Read the issue's body, comments, sub-issues, dependencies, and linked branch. Its original purpose bounds the destination; resume from an earlier shaping summary comment when one exists.
 
 ## Publication boundary
 

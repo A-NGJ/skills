@@ -63,7 +63,7 @@ Link or copy each whole skill folder so its supporting files stay alongside `SKI
 
 #### Companion skills
 
-For `grill-with-research` and other workflows that call `grilling`, `domain-modeling`, or `prototype`, install those skills from [mattpocock/skills](https://github.com/mattpocock/skills):
+For `shaping` and other workflows that call `grilling`, `domain-modeling`, or `prototype`, install those skills from [mattpocock/skills](https://github.com/mattpocock/skills):
 
 ```sh
 agent=claude-code  # or opencode, pi, or another supported agent ID
@@ -136,7 +136,7 @@ Expect a step-by-step example that shows why Git reports both kinds of changes a
 
 ## Find a skill
 
-- **Clarify an idea before writing code.** [`grill-with-research`](skills/productivity/grill-with-research/SKILL.md) turns a rough idea into a scoped task with testable acceptance criteria. Use [`roast-me`](skills/productivity/roast-me/SKILL.md) to challenge the choices behind an existing design.
+- **Clarify an idea before writing code.** [`shaping`](skills/productivity/shaping/SKILL.md) turns a rough idea into a scoped task with testable acceptance criteria. Use [`roast-me`](skills/productivity/roast-me/SKILL.md) to challenge the choices behind an existing design.
 - **Make a focused, reviewable change.** [`clinical-change`](skills/productivity/clinical-change/SKILL.md) keeps the diff focused, [`commit`](skills/engineering/commit/SKILL.md) splits work into atomic commits, and [`pr`](skills/engineering/pr/SKILL.md) writes the pull request body.
 - **Evaluate incoming work, split plans into issues, and decide what's next.** [`managing-projects`](skills/engineering/managing-projects/SKILL.md) assesses issues, decomposes plans or oversized issues into dependency-ordered slices, manages dependencies and duplicates, and ranks next actions against competing priorities.
 - **Run an issue through implementation and review.** [`orchestrating`](skills/engineering/orchestrating/SKILL.md) takes one issue to a pull request. If you're moving between sessions yourself, use [`handoff`](skills/productivity/handoff/SKILL.md).
@@ -232,11 +232,11 @@ Skills are grouped by who they serve. Within each group, **operator-invoked** sk
 
 **Operator-invoked**
 
-- **[grill-with-research](skills/productivity/grill-with-research/SKILL.md)**: Converges a foggy idea into one fixed-scope work item through grilling, research and prototypes. Works standalone, ending with a converged summary; tracker integrations are optional.
 - **[roast-me](skills/productivity/roast-me/SKILL.md)**: A relentless interview that challenges whether each design choice is justified.
 
 **Model-invoked**
 
+- **[shaping](skills/productivity/shaping/SKILL.md)**: Converges a foggy idea into one fixed-scope work item through grilling, research and prototypes. Works standalone, ending with a converged summary; tracker integrations are optional.
 - **[handoff](skills/productivity/handoff/SKILL.md)**: Writes a handoff document to the OS temp directory so a fresh session can continue the work.
 - **[research](skills/productivity/research/SKILL.md)**: Fans a question out to parallel `researcher` subagents and reports cited findings.
 - **[explain](skills/productivity/explain/SKILL.md)**: Explains a topic step by step with one concrete example before the general rule, pitched at the audience.
@@ -247,7 +247,7 @@ Skills are grouped by who they serve. Within each group, **operator-invoked** sk
 Use only the steps that fit your work:
 
 ```text
-grill-with-research -> managing-projects -> orchestrating -> pull request
+shaping -> managing-projects -> orchestrating -> pull request
 ```
 
 ## How this differs from Matt's skills
@@ -260,7 +260,7 @@ These skills build on [mattpocock/skills](https://github.com/mattpocock/skills) 
 | `handoff` | Operator-invoked only. Free-form document with a suggested-skills section. | Model-invokable. Fixed skeleton, stable path `$TMPDIR/handoff/<skill>-<target>.md`, and a receiving rule that re-reads every linked tracker record before acting. |
 | `research` | One background agent writes a Markdown file in the repo. | Fans the question out to parallel `researcher` subagents, each routed to a model tier, and reports cited findings. |
 | `pr` | Summary, Evidence and Merge Danger. | Adds a Manual Testing section and an Undo field, which `orchestrating` relies on. |
-| `grill-with-docs` and `grill-with-research` | `grill-with-docs` loads `grilling` and `domain-modeling`. | `grill-with-research` adds research and prototypes, and ends in a converged summary. It works without a tracker. |
+| `grill-with-docs` and `shaping` | `grill-with-docs` loads `grilling` and `domain-modeling`. | `shaping` adds research and prototypes, and ends in a converged summary. It works without a tracker. |
 | `implement-spec` and `orchestrating` | Works a whole spec as a task graph on one integration branch, with parallel implementer subagents in their own worktrees. | Works one issue sequentially on one shared worktree branch, with fresh reviewers, and ends at a pull request. |
 | Model selection | Not part of `implement-spec`'s dispatch. | `model-routing` selects a tier for every dispatch from `.model-routing`. |
 | Only here | | `model-routing`, `managing-projects`, `clinical-change`, `roast-me`, `explain` |
