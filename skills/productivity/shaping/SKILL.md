@@ -1,10 +1,9 @@
 ---
-name: grill-with-research
-description: Converge a foggy idea or issue into one fixed-scope work item through grilling, research, and prototypes. Works standalone, ending in a converged summary; tracker integrations are optional.
-disable-model-invocation: true
+name: shaping
+description: Converge a foggy idea or issue into one fixed-scope work item through grilling, research, and prototypes. Use when shaping a rough idea or unshaped issue into testable acceptance criteria, resuming a saved shaping or progress summary, or resolving scope or design fog routed from managing-projects or orchestrating. 
 ---
 
-`grill-with-research` turns a foggy idea into one **fixed-scope work item**: a destination, the decisions that pin it, and testable acceptance criteria someone can later pick up and build. The interview and summary need no repository policy, tracker setup, or issue. You converge through grilling, research, and prototypes within the session. Tracker publication and collaboration with `managing-projects` or `orchestrating` are optional.
+`shaping` turns a foggy idea into one **fixed-scope work item**: a destination, the decisions that pin it, and testable acceptance criteria someone can later pick up and build. The interview and summary need no repository policy, tracker setup, or issue. You converge through grilling, research, and prototypes within the session. Tracker publication and collaboration with `managing-projects` or `orchestrating` are optional.
 
 ## Start
 
@@ -26,10 +25,10 @@ After about six rounds, offer to pause with a progress summary; the operator may
 
 ## Research
 
-1. Resolve straightforward facts directly through read-only inspection.
+1. Resolve straightforward facts directly. 
 2. For substantive investigations, propose the decision-linked question list in the current round and wait for approval.
 3. Check delegation prerequisites before choosing that path: valid assignment-specific routing configuration, an available researcher profile with usable source access, and runtime support for explicit model selection.
-   - **Available:** load `research` with the already-approved list and access boundary; that approval satisfies its question-list approval step, while changed scope needs fresh approval. Actual dispatches must pass `model-routing` and research's Capability check.
+   - **Available:** load `research` with the already-approved list and access boundary; that approval satisfies its question-list approval step, while changed scope needs fresh approval. Actual dispatches must pass `model-routing` and research's capability check.
    - **Absent or invalid:** report the limitation and perform the approved read-only investigation in-session instead.
 4. Both paths retain primary-source citations, evidence gaps, and the approved access boundary.
 5. Gather findings before asking the operator to choose an option that depends on them; continue independent frontier questions while research is pending. Findings land in chat and shape the next round.
@@ -49,7 +48,7 @@ After about six rounds, offer to pause with a progress summary; the operator may
 
 Write the running summary before dispatching research or a prototype, after a session compaction, and at session end:
 
-- **Local:** load `handoff` with the running summary as Payload and `grill-with-research <issue-or-slug>` as the next assignment. The temp directory may lose it; for a lasting record, save the summary at an operator-chosen path and use a link to that record as Payload. A durable summary needs no issue.
+- **Local:** load `handoff` with the running summary as Payload and `shaping <issue-or-slug>` as the next assignment. The temp directory may lose it; for a lasting record, save the summary at an operator-chosen path and use a link to that record as Payload. A durable summary needs no issue.
 - **Issue publication, when authorized:** follow [Tracker integration](TRACKER-INTEGRATION.md#checkpoints).
 
 After a session compaction, re-read the checkpoint before continuing; it is the record, and your memory of the session is a lossy copy of it.
@@ -81,7 +80,7 @@ A **progress summary** is a pause. It holds Destination, Decisions so far, Open 
 The exit criterion is an operator-confirmed converged summary recorded in the chosen checkpoint and shown in chat. This completes the interview. Offer relevant next steps without requiring a choice; execute a chosen handoff or explicitly authorized build as a separate assignment:
 
 1. **Stop or save for later:** leave the summary in the chosen checkpoint and name its path or URL. A lasting standalone record may live at an operator-chosen path without an issue.
-2. **Fresh standalone session:** load `handoff` with the converged summary as Payload, or a link to its durable record, and the operator's next assignment as Next session. Continuing this interview uses `grill-with-research <issue-or-slug>`; another assignment needs no tracker workflow.
+2. **Fresh standalone session:** load `handoff` with the converged summary as Payload, or a link to its durable record, and the operator's next assignment as Next session. Continuing this interview uses `shaping <issue-or-slug>`; another assignment needs no tracker workflow.
 3. **Tracker-backed handoff, if chosen:** read [Tracker integration](TRACKER-INTEGRATION.md#handoffs) for `managing-projects` or `orchestrating`.
 4. **Build here:** only on the operator's explicit go-ahead. A standalone build needs no issue; when an existing issue governs the build, follow the tracker reference's [Implementation boundary](TRACKER-INTEGRATION.md#implementation-boundary).
 

@@ -29,9 +29,9 @@ One ordered unit of an implementation plan, implemented by a fresh implementatio
 _Avoid_: subtask, phase
 
 **Converged summary**:
-The record of a finished grill-with-research session: destination, decisions, scope, and testable acceptance criteria for one work item.
-_Avoid_: final summary, grill-with-research output
+The record of a finished shaping session: destination, decisions, scope, and testable acceptance criteria for one work item.
+_Avoid_: final summary, shaping output
 
 **Progress summary**:
-The record of a paused grill-with-research session: destination, decisions so far, open questions, and remaining fog.
+The record of a paused shaping session: destination, decisions so far, open questions, and remaining fog.
 _Avoid_: partial summary, draft summary
