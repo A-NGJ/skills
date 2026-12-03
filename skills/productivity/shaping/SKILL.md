@@ -1,6 +1,6 @@
 ---
 name: shaping
-description: Converge a foggy idea or issue into one fixed-scope work item through grilling, research, and prototypes. Use when shaping a rough idea or unshaped issue into testable acceptance criteria, resuming a saved shaping or progress summary, or resolving scope or design fog routed from managing-projects or orchestrating. Works standalone, ending in a converged summary; tracker integrations are optional.
+description: Converge a foggy idea or issue into one fixed-scope work item through grilling, research, and prototypes. Use when shaping a rough idea or unshaped issue into testable acceptance criteria, resuming a saved shaping or progress summary, or resolving scope or design fog routed from managing-projects or orchestrating. 
 ---
 
 `shaping` turns a foggy idea into one **fixed-scope work item**: a destination, the decisions that pin it, and testable acceptance criteria someone can later pick up and build. The interview and summary need no repository policy, tracker setup, or issue. You converge through grilling, research, and prototypes within the session. Tracker publication and collaboration with `managing-projects` or `orchestrating` are optional.
@@ -25,10 +25,10 @@ After about six rounds, offer to pause with a progress summary; the operator may
 
 ## Research
 
-1. Resolve straightforward facts directly. For a bounded fact that calls for exploration, delegate only after `model-routing` resolves a valid route and the researcher's source access is confirmed. If delegation is unavailable, inspect the fact directly.
+1. Resolve straightforward facts directly. 
 2. For substantive investigations, propose the decision-linked question list in the current round and wait for approval.
 3. Check delegation prerequisites before choosing that path: valid assignment-specific routing configuration, an available researcher profile with usable source access, and runtime support for explicit model selection.
-   - **Available:** load `research` with the already-approved list and access boundary; that approval satisfies its question-list approval step, while changed scope needs fresh approval. Actual dispatches must pass `model-routing` and research's Capability check.
+   - **Available:** load `research` with the already-approved list and access boundary; that approval satisfies its question-list approval step, while changed scope needs fresh approval. Actual dispatches must pass `model-routing` and research's capability check.
    - **Absent or invalid:** report the limitation and perform the approved read-only investigation in-session instead.
 4. Both paths retain primary-source citations, evidence gaps, and the approved access boundary.
 5. Gather findings before asking the operator to choose an option that depends on them; continue independent frontier questions while research is pending. Findings land in chat and shape the next round.
