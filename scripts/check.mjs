@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MAX_AUTHORED_BYTES = 20_000;
 const RETIRED_SKILL_PATTERN =
-	/\b(?:grill-with-research|grill-me|wayfinding|wayfinder|to-tickets|feynman-explain)\b/;
+	/\b(?:grill-with-research|wayfinding|wayfinder|to-tickets|feynman-explain)\b/;
 const HARNESS_LOCKED_SKILL_CALL = /\bCall the Skill tool\b/i;
 
 const errors = [];
