@@ -1,5 +1,7 @@
 *.pyc
 *.local
 .DS_Store
+/.model-routing.json
+# Keep legacy local routes ignored during migration.
 /.model-routing
 /local/

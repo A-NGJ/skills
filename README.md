@@ -119,7 +119,7 @@ Install these for `orchestrating`, `research`, and delegated investigation in `m
 
   Restart Pi and check `/subagents` for `implementation-specialist`, `reviewer`, and `researcher`. The extension discovers the bundled [`pi/agents/`](pi/agents/) profiles automatically.
 
-After installing the profiles, [configure `.model-routing`](#model-routing) in the project where you'll use them.
+After installing the profiles, [configure `.model-routing.json`](#model-routing) in the project where you'll use them.
 
 ### 2. Try a skill
 
@@ -157,7 +157,7 @@ With `orchestrating` installed, setup adds a **Workflow state** section to `docs
 
 ## Delegation and model routing
 
-Every subagent dispatch needs an agent profile and a valid route in `.model-routing`, including read-only fact lookups.
+Every subagent dispatch needs an agent profile and a valid route in `.model-routing.json`, including read-only fact lookups.
 
 ### Agents
 
@@ -175,7 +175,7 @@ Routed dispatch requires explicit model selection for each call, even when an ag
 
 [`model-routing`](skills/engineering/model-routing/SKILL.md) picks the lowest tier that can do the work and explains when a higher tier is needed. Reviewers must meet a minimum tier based on the work they're reviewing. If a required route is missing or invalid, dispatch stops until you configure it.
 
-Configure `.model-routing` at the repository's main checkout as a JSON map from agent IDs to `fast`, `standard` and `deep` model references. The model references below are placeholders; agent IDs and reference syntax must match your runtime:
+Configure `.model-routing.json` at the repository's main checkout as a JSON map from agent IDs to `fast`, `standard` and `deep` model references. If you already have a `.model-routing` file, rename it to `.model-routing.json` without changing its contents. The model references below are placeholders; agent IDs and reference syntax must match your runtime:
 
 ```json
 {
@@ -193,7 +193,7 @@ Add one entry per agent the coordinator will dispatch, including any built-in ag
 
 Pi's skill loader does not provide subagents; follow the [Pi agent profile installation steps](#agent-profiles). If you already use a different `subagent` extension, run only one at a time. To keep your existing extension, it must support explicit per-call models, working directories and parallel dispatch; install the Pi profiles in its agent directory if it does not discover package profiles.
 
-Use `pi --list-models` to find available `provider/id` values for `.model-routing` in the **project you're working on**. See [Pi dispatch](skills/engineering/model-routing/PI.md) for how the coordinator passes the selected model and uses the existing issue worktree.
+Use `pi --list-models` to find available `provider/id` values for `.model-routing.json` in the **project you're working on**. See [Pi dispatch](skills/engineering/model-routing/PI.md) for how the coordinator passes the selected model and uses the existing issue worktree.
 
 The Pi researcher reads files. For public web evidence, install `pi-web-search` for supported providers (`pi install npm:pi-web-search`). Verify that the child has the tool and a compatible model before delegating; the profile's allowlist does not install tools. For authenticated APIs or private tracker records, the coordinator gathers evidence within the approved read boundary and passes a sanitized file when needed. The Pi reviewer has a shell to run tests, so its read-only review contract is an instruction, not an OS sandbox. Keep `pi-subagents` artifacts out of the issue worktree (`artifactDir: "session"`, the default) so orchestration's clean-worktree checks pass.
 
@@ -262,7 +262,7 @@ These skills build on [mattpocock/skills](https://github.com/mattpocock/skills) 
 | `pr` | Summary, Evidence and Merge Danger. | Adds a Manual Testing section and an Undo field, which `orchestrating` relies on. |
 | `grill-with-docs` and `shaping` | `grill-with-docs` loads `grilling` and `domain-modeling`. | `shaping` adds research and prototypes, and ends in a converged summary. It works without a tracker. |
 | `implement-spec` and `orchestrating` | Works a whole spec as a task graph on one integration branch, with parallel implementer subagents in their own worktrees. | Works one issue sequentially on one shared worktree branch, with fresh reviewers, and ends at a pull request. |
-| Model selection | Not part of `implement-spec`'s dispatch. | `model-routing` selects a tier for every dispatch from `.model-routing`. |
+| Model selection | Not part of `implement-spec`'s dispatch. | `model-routing` selects a tier for every dispatch from `.model-routing.json`. |
 | Only here | | `model-routing`, `managing-projects`, `clinical-change`, `roast-me`, `explain` |
 
 Use upstream's `implement-spec` when you want parallel throughput. Use `orchestrating` when you want a gated, sequential run.
