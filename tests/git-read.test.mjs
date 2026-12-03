@@ -1,61 +1,41 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
-import activate, { truncateGitOutput, validateGitReadArgs } from "../pi/extensions/git-read.ts";
+import activate, { gitReadArgs } from "../pi/extensions/git-read.ts";
 
-test("validateGitReadArgs allows safe read-only subcommands and rejects write or helper flags", () => {
-	assert.deepEqual(validateGitReadArgs("log", ["-n", "5", "--oneline"]), {
-		ok: true,
-		subcommand: "log",
-		args: ["-n", "5", "--oneline"],
-	});
-	assert.deepEqual(validateGitReadArgs("diff", ["HEAD~1", "--", "--output=allowed-as-pathspec"]), {
-		ok: true,
-		subcommand: "diff",
-		args: ["HEAD~1", "--", "--output=allowed-as-pathspec"],
-	});
-
-	for (const bad of ["commit", "checkout", "push", "reset", "config", "clean"]) {
-		const res = validateGitReadArgs(bad, []);
-		assert.equal(res.ok, false);
-	}
-
-	for (const badArg of ["-o", "-opatch.txt", "--output", "--output=/tmp/x", "--ext-diff", "--textconv", "--exec=sh"]) {
-		const res = validateGitReadArgs("diff", [badArg]);
-		assert.equal(res.ok, false, `expected ${badArg} to be rejected`);
-	}
+test("Git reads accept only fixed operations and treat file names as literal operands", () => {
+	assert.throws(() => gitReadArgs({ operation: "commit" }));
+	assert.throws(() => gitReadArgs({ operation: "show", revision: "--output=file" }));
+	assert.throws(() => gitReadArgs({ operation: "diff" }));
+	assert.throws(() => gitReadArgs({ operation: "blame", path: "../file" }));
+	assert.deepEqual(gitReadArgs({ operation: "show", path: "--output=file" }).slice(-2), ["--", "--output=file"]);
 });
 
-test("git_read registers as defaultActive: false, executes read-only git, and is idempotent", async () => {
-	const registered = [];
-	const mockPi = {
-		getAllTools: () => registered,
-		registerTool: (tool) => registered.push(tool),
-	};
-
-	activate(mockPi);
-	activate(mockPi);
-	assert.equal(registered.length, 1);
-
-	const tool = registered[0];
-	assert.equal(tool.name, "git_read");
+test("all four operations read committed data without running a configured diff helper", async (t) => {
+	const cwd = mkdtempSync(join(tmpdir(), "git-read-"));
+	t.after(() => rmSync(cwd, { recursive: true, force: true }));
+	const git = (...args) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
+	git("init", "-q");
+	const commit = (message) => git("-c", "user.name=Test", "-c", "user.email=test@example.test", "-c", "commit.gpgsign=false", "commit", "-qm", message);
+	writeFileSync(join(cwd, ".gitattributes"), "file diff=custom\n");
+	writeFileSync(join(cwd, "file"), "first\n");
+	git("add", ".");
+	commit("first commit");
+	const base = git("rev-parse", "HEAD");
+	writeFileSync(join(cwd, "file"), "second\n");
+	git("add", "file");
+	commit("second commit");
+	git("config", "diff.custom.command", "false");
+	git("config", "diff.custom.textconv", "false");
+	let tool;
+	activate({ registerTool: (definition) => { tool = definition; } });
 	assert.equal(tool.defaultActive, false);
-
-	const okResult = await tool.execute("call-1", { subcommand: "rev-parse", args: ["--is-inside-work-tree"] }, undefined, undefined, {
-		cwd: process.cwd(),
-	});
-	assert.equal(okResult.isError, undefined);
-	assert.match(okResult.content[0].text, /true/);
-
-	const blocked = await tool.execute("call-2", { subcommand: "diff", args: ["--output=/tmp/nope"] }, undefined, undefined, {
-		cwd: process.cwd(),
-	});
-	assert.equal(blocked.isError, true);
-	assert.match(blocked.content[0].text, /Disallowed flag/);
-});
-
-test("truncateGitOutput bounds line count and byte length", () => {
-	const manyLines = Array.from({ length: 2100 }, (_, i) => `line ${i}`).join("\n");
-	const res = truncateGitOutput(manyLines);
-	assert.equal(res.truncated, true);
-	assert.match(res.text, /Output truncated/);
+	const read = async (params) => (await tool.execute("test", params, undefined, undefined, { cwd })).content[0].text;
+	assert.match(await read({ operation: "log" }), /second commit/);
+	assert.match(await read({ operation: "show", path: "file" }), /\+second/);
+	assert.match(await read({ operation: "diff", base }), /\+second/);
+	assert.match(await read({ operation: "blame", path: "file" }), /second/);
 });

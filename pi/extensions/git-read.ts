@@ -1,169 +1,71 @@
 import { execFile } from "node:child_process";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
-export const ALLOWED_SUBCOMMANDS = [
-	"status",
-	"log",
-	"show",
-	"blame",
-	"diff",
-	"rev-parse",
-	"ls-files",
-] as const;
+type Query = { operation?: string; revision?: string; base?: string; path?: string; limit?: number };
+const revisionPattern = /^(?:HEAD|[a-f0-9]{7,64}|refs\/(?:heads|tags|remotes)\/[\w./-]+)$/;
 
-export type GitReadSubcommand = (typeof ALLOWED_SUBCOMMANDS)[number];
-
-const ALLOWED_SET = new Set<string>(ALLOWED_SUBCOMMANDS);
-const BLOCKED_EXACT_FLAGS = new Set(["-o", "--output", "--ext-diff", "--textconv", "--exec"]);
-const BLOCKED_PREFIX_FLAGS = ["--output=", "--exec=", "--upload-pack="];
-const MAX_LINES = 2000;
-const MAX_BYTES = 50 * 1024;
-const DEFAULT_TIMEOUT_MS = 30_000;
-
-export function validateGitReadArgs(
-	subcommand: unknown,
-	args: unknown = [],
-): { ok: true; subcommand: GitReadSubcommand; args: string[] } | { ok: false; error: string } {
-	if (typeof subcommand !== "string" || !ALLOWED_SET.has(subcommand)) {
-		return {
-			ok: false,
-			error: `Unsupported git_read subcommand "${String(subcommand)}". Allowed: ${ALLOWED_SUBCOMMANDS.join(", ")}.`,
-		};
+export function gitReadArgs({ operation, revision = "HEAD", base, path, limit = 20 }: Query): string[] {
+	if (!revisionPattern.test(revision) || (base !== undefined && !revisionPattern.test(base))) {
+		throw new Error("Use HEAD, a commit hash, or a full ref (refs/heads/…, refs/tags/…, refs/remotes/…).");
 	}
-	if (!Array.isArray(args) || args.some((arg) => typeof arg !== "string")) {
-		return { ok: false, error: "git_read args must be an array of strings." };
+	if (path !== undefined && (!path || path.split("/").some((part) => !part || part === "." || part === ".."))) {
+		throw new Error("Use a literal repository path without leading /, . or .. components.");
 	}
-
-	let afterDoubleDash = false;
-	for (const arg of args) {
-		if (arg === "--") {
-			afterDoubleDash = true;
-			continue;
-		}
-		if (afterDoubleDash) continue;
-		if (
-			BLOCKED_EXACT_FLAGS.has(arg) ||
-			BLOCKED_PREFIX_FLAGS.some((prefix) => arg.startsWith(prefix)) ||
-			(arg.startsWith("-o") && arg.length > 2)
-		) {
-			return { ok: false, error: `Disallowed flag "${arg}" in git_read.` };
-		}
+	if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new Error("Limit must be 1–100.");
+	const paths = path === undefined ? [] : [path];
+	const commit = `${revision}^{commit}`;
+	const safeDiff = ["--no-ext-diff", "--no-textconv", "--ignore-submodules=all"];
+	switch (operation) {
+		case "log": return ["log", "--no-show-signature", "--no-notes", "--format=%H %s", `--max-count=${limit}`, commit, "--", ...paths];
+		case "show": return ["show", "--no-show-signature", "--no-notes", ...safeDiff, commit, "--", ...paths];
+		case "diff":
+			if (!base) throw new Error("Diff requires a base commit or ref.");
+			return ["diff", ...safeDiff, `${base}^{commit}`, commit, "--", ...paths];
+		case "blame":
+			if (!path) throw new Error("Blame requires a file path.");
+			return ["blame", "--no-textconv", "--no-progress", commit, "--", path];
+		default: throw new Error("Use log, show, diff, or blame.");
 	}
-
-	return { ok: true, subcommand: subcommand as GitReadSubcommand, args };
-}
-
-export function truncateGitOutput(text: string): { text: string; truncated: boolean } {
-	const lines = text.split("\n");
-	let truncated = false;
-	let outLines = lines;
-	if (outLines.length > MAX_LINES) {
-		outLines = outLines.slice(0, MAX_LINES);
-		truncated = true;
-	}
-	let out = outLines.join("\n");
-	if (Buffer.byteLength(out, "utf8") > MAX_BYTES) {
-		out = Buffer.from(out, "utf8").subarray(0, MAX_BYTES).toString("utf8");
-		truncated = true;
-	}
-	if (truncated) {
-		out = `${out}\n\n[Output truncated to ${MAX_LINES} lines / 50KB. Narrow the git_read range or pathspecs.]`;
-	}
-	return { text: out, truncated };
-}
-
-export function runGitRead(
-	cwd: string,
-	subcommand: GitReadSubcommand,
-	args: string[],
-	signal?: AbortSignal,
-): Promise<{ stdout: string; stderr: string }> {
-	return new Promise((resolve, reject) => {
-		execFile(
-			"git",
-			["--no-pager", "--no-optional-locks", subcommand, ...args],
-			{
-				cwd,
-				maxBuffer: 4 * 1024 * 1024,
-				timeout: DEFAULT_TIMEOUT_MS,
-				signal,
-				env: {
-					...process.env,
-					GIT_OPTIONAL_LOCKS: "0",
-					GIT_TERMINAL_PROMPT: "0",
-					GIT_PAGER: "cat",
-					GIT_EXTERNAL_DIFF: "",
-				},
-			},
-			(error, stdout, stderr) => {
-				if (error) {
-					const detail = stderr?.trim() || error.message;
-					reject(new Error(detail));
-					return;
-				}
-				resolve({ stdout, stderr });
-			},
-		);
-	});
 }
 
 export default function (pi: ExtensionAPI) {
-	if (pi.getAllTools?.().some((tool) => tool.name === "git_read")) return;
-
 	pi.registerTool({
 		name: "git_read",
 		label: "Git Read",
-		description:
-			"Run a read-only git command (status, log, show, blame, diff, rev-parse, or ls-files) in the current working directory without shell access.",
+		description: "Inspect committed Git history in this repository without a shell. Use log to find hashes, show for a commit and its patch, diff between commits, or blame for a committed file.",
 		defaultActive: false,
 		annotations: { readOnlyHint: true },
-		promptSnippet: "Inspect git status, history, commits, diffs, or blame read-only",
-		promptGuidelines: [
-			"Use git_read to inspect repository status, commit history, diffs, or blame when bash is unavailable.",
-		],
 		parameters: {
 			type: "object",
 			properties: {
-				subcommand: {
-					type: "string",
-					enum: [...ALLOWED_SUBCOMMANDS],
-					description: "Read-only git subcommand to execute.",
-				},
-				args: {
-					type: "array",
-					items: { type: "string" },
-					description: 'Arguments passed directly to git without a shell (for example ["-n", "10", "--oneline"]).',
-				},
+				operation: { type: "string", enum: ["log", "show", "diff", "blame"] },
+				revision: { type: "string", description: "HEAD (default), commit hash, or full ref such as refs/heads/main" },
+				base: { type: "string", description: "Base commit or full ref (required for diff)" },
+				path: { type: "string", description: "Literal repository path; required for blame" },
+				limit: { type: "integer", minimum: 1, maximum: 100, description: "Maximum commits for log; defaults to 20" },
 			},
-			required: ["subcommand"],
+			required: ["operation"],
 			additionalProperties: false,
-		} as any,
-		async execute(_toolCallId, params: any, signal, _onUpdate, ctx) {
-			const validated = validateGitReadArgs(params?.subcommand, params?.args ?? []);
-			if (!validated.ok) {
-				return {
-					content: [{ type: "text", text: validated.error }],
-					details: { error: validated.error },
-					isError: true,
-				};
-			}
-
-			try {
-				const { stdout, stderr } = await runGitRead(ctx.cwd, validated.subcommand, validated.args, signal);
-				const combined = stdout || stderr || "(no output)";
-				const { text, truncated } = truncateGitOutput(combined);
-				return {
-					content: [{ type: "text", text }],
-					details: { subcommand: validated.subcommand, args: validated.args, truncated },
-				};
-			} catch (error) {
-				const message = error instanceof Error ? error.message : String(error);
-				return {
-					content: [{ type: "text", text: `git ${validated.subcommand} failed: ${message}` }],
-					details: { subcommand: validated.subcommand, args: validated.args, error: message },
-					isError: true,
-				};
-			}
+		} as const,
+		async execute(_id, params, signal, _update, ctx) {
+			const args = gitReadArgs(params as Query);
+			const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("GIT_")));
+			const { stdout, stderr } = await new Promise<{ stdout: string; stderr: string }>((resolve, reject) => {
+				execFile("git", ["--no-pager", "--no-optional-locks", "--literal-pathspecs", "-c", "core.fsmonitor=false", ...args], {
+					cwd: ctx.cwd,
+					signal,
+					timeout: 15_000,
+					maxBuffer: 256 * 1024,
+					env: { ...env, GIT_NO_LAZY_FETCH: "1", GIT_ALLOW_PROTOCOL: "", GIT_TERMINAL_PROMPT: "0" },
+				}, (error, stdout, stderr) => {
+					if (error) reject(new Error(stderr.trim().slice(0, 4000) || `Git read failed (${error.code ?? error.name}); narrow the request.`));
+					else resolve({ stdout, stderr });
+				});
+			});
+			const output = Buffer.from(stdout || stderr || "(no output)");
+			const limit = 32 * 1024;
+			const text = output.subarray(0, limit).toString() + (output.length > limit ? "\n[Output truncated; narrow the request.]" : "");
+			return { content: [{ type: "text", text }], details: {} };
 		},
 	});
 }
