@@ -18,3 +18,12 @@ Split broad inspection into independent, bounded, purely factual questions that 
 - **Default tier: `fast`.** Route each brief to `fast` through `model-routing`.
 - **Escalate only** when the coordinator has verified an evidence conflict between sources, or the question traces a multi-step invariant that exceeds `fast`. Record the conflict or invariant in the brief and the escalation tier for that one brief.
 - **Compared or dependent evidence stays in-session.** When one answer feeds another or results must be compared, the coordinator reconciles them after the children return; do not split them into parallel briefs.
+
+## Duplicate and prior-rejection shortlisting
+
+For a large duplicate or prior-rejection scan, a `fast` `researcher` may shortlist semantically similar records. Use this only after the gate above passes, over one of:
+
+- **Local Markdown tracker records** the coordinator has confirmed readable in-session.
+- **A sanitized packet** the coordinator prepared under **Capability check** step 2, with record identifiers and observation timestamps.
+
+The coordinator keeps in-session: tracker CLI or API calls, pagination and enumeration, credentials, writes, and the final duplicate, closure, or rejection judgment. Each shortlisting brief names its record set or packet, asks for candidate record identifiers with the cited passage supporting each, and returns no verdict. The coordinator verifies every cited passage before relying on a candidate.
