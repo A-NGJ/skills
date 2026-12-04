@@ -6,7 +6,7 @@ Break a clear plan, spec, conversation, or oversized issue into dependency-order
 
 1. **Gather context.** Work from the conversation context and any referenced spec or source issue (reading its full body, comments, and linked work).
 2. **Verify clarity and size.** Keep work that fits one pull request and one context window as a single issue (`orchestrating` handles commit-level steps within one PR). When product intent or design choices remain unsettled, pause slicing and resolve narrow gaps with targeted operator questions or route foggy work to `shaping`.
-3. **Ground in the codebase.** Match titles and contracts to `GLOSSARY.md` and ADRs. When unfamiliar code, prefactor seams, or blast radius across packages require broad codebase inspection, delegate bounded read-only questions to `researcher` under **Investigation** in `SKILL.md`.
+3. **Ground in the codebase.** Match titles and contracts to `GLOSSARY.md` and ADRs. When unfamiliar code, prefactor seams, or blast radius across packages or subsystems need broad codebase inspection, split it into per-package or per-subsystem read-only questions through [Investigation](INVESTIGATION.md).
 
 ## Slice rules
 
