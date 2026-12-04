@@ -10,3 +10,11 @@ Before choosing delegated investigation, confirm all four prerequisites for the 
 If any prerequisite is missing, invalid, or unconfirmed, name the limitation once in one line and perform the bounded read-only inspection in-session. Do not dispatch an access probe or start a routing repair for a failed prerequisite.
 
 If all prerequisites hold, dispatch `researcher` directly without running `research`'s decomposition workflow. Every dispatch must pass `research`'s **Capability check** and the unchanged `model-routing` workflow, including its route revalidation and model availability check. Follow `model-routing` for any failure it encounters; never substitute a model silently. Give each `researcher` one bounded question with its confirmed source access, any prepared evidence packet, and gaps.
+
+## Shaping briefs
+
+Split broad inspection into independent, bounded, purely factual questions that can run in parallel. Each brief asks one question, names its sources or evidence packet and known gaps, and returns facts with file paths, symbols, or record references. Keep judgment out of briefs: policy, ADR interpretation, slicing, prioritization, and disposition stay with the coordinator.
+
+- **Default tier: `fast`.** Route each brief to `fast` through `model-routing`.
+- **Escalate only** when the coordinator has verified an evidence conflict between sources, or the question traces a multi-step invariant that exceeds `fast`. Record the conflict or invariant in the brief and the escalation tier for that one brief.
+- **Compared or dependent evidence stays in-session.** When one answer feeds another or results must be compared, the coordinator reconciles them after the children return; do not split them into parallel briefs.
