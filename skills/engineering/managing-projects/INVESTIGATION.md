@@ -17,7 +17,7 @@ Split broad inspection into independent, bounded, purely factual questions that 
 
 - **Default tier: `fast`.** Route each brief to `fast` through `model-routing`.
 - **Escalate only** when the coordinator has verified an evidence conflict between sources, or the question traces a multi-step invariant that exceeds `fast`. Record the conflict or invariant in the brief and the escalation tier for that one brief.
-- **Compared or dependent evidence stays in-session.** When one answer feeds another or results must be compared, the coordinator reconciles them after the children return; do not split them into parallel briefs.
+- **Dependent questions are sequenced; independent questions run in parallel.** When question B needs answer A, dispatch A first and dispatch B only after A returns. Independent questions may run in parallel even when their results will later be compared. The coordinator compares and reconciles returned facts and makes every judgment in-session.
 
 ## Duplicate and prior-rejection shortlisting
 
