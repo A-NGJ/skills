@@ -2,7 +2,7 @@
 
 The issue body is the authoritative specification. Follow repository requirements and templates first. Use the default below otherwise; preserve required fields and disclaimers.
 
-Add prerequisites, open questions, coordination, or approvals only when the request or known constraints require them. Omit **Related** when there are no useful links. Preserve genuine blocking relationships when drafting or delegating issue writing; record **Parent** and **Blocked by** in the body when the tracker has no native parent or blocking links.
+Add prerequisites, open questions, coordination, or approvals only when the request or known constraints require them. Omit **Related** when there are no useful links. Preserve genuine blocking relationships when drafting issue bodies; record **Parent** and **Blocked by** in the body when the tracker has no native parent or blocking links.
 
 ## Prepare the body
 
@@ -44,6 +44,10 @@ The agent needs to know when it's done. Every authoritative body must have concr
 ### Explicit scope boundaries
 
 State what is out of scope. This prevents the agent from gold-plating or making assumptions about adjacent features.
+
+## Investigation for body checks
+
+Drafting and reconciling stay in-session. When checking `Key interfaces` contracts or tracing `Worked examples` across broad read-only codebase or record inspection, route that inspection through [Investigation](INVESTIGATION.md).
 
 ## Default body template
 
