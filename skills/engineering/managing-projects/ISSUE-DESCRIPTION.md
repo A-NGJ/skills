@@ -45,6 +45,10 @@ The agent needs to know when it's done. Every authoritative body must have concr
 
 State what is out of scope. This prevents the agent from gold-plating or making assumptions about adjacent features.
 
+## Investigation for body checks
+
+Drafting and reconciling stay in-session. When checking `Key interfaces` contracts or tracing `Worked examples` across broad read-only codebase or record inspection, route that inspection through [Investigation](INVESTIGATION.md).
+
 ## Default body template
 
 ```markdown
