@@ -47,7 +47,7 @@ State what is out of scope. This prevents the agent from gold-plating or making 
 
 ## Investigation for body checks
 
-Drafting and reconciling stay in-session. When checking `Key interfaces` contracts or tracing `Worked examples` across broad read-only codebase or record inspection, route that inspection through [Investigation](INVESTIGATION.md).
+Drafting and reconciling stay in-session. When checking `Key interfaces` contracts or tracing `Worked examples` across broad read-only codebase or record inspection, follow the caller's investigation policy when invoked from another workflow (such as `managing-projects`), or inspect read-only directly.
 
 ## Default body template
 

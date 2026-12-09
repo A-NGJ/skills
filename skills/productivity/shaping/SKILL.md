@@ -3,7 +3,7 @@ name: shaping
 description: Converge a foggy idea or issue into one fixed-scope work item through grilling, research, and prototypes. Use when shaping a rough idea or unshaped issue into testable acceptance criteria, resuming a saved shaping or progress summary, or resolving scope or design fog routed from managing-projects or orchestrating. 
 ---
 
-`shaping` turns a foggy idea into one **fixed-scope work item**: a destination, the decisions that pin it, and testable acceptance criteria someone can later pick up and build. The interview and summary need no repository policy, tracker setup, or issue. You converge through grilling, research, and prototypes within the session. Tracker publication and collaboration with `managing-projects` or `orchestrating` are optional.
+`shaping` turns a foggy idea into one **fixed-scope work item**: a destination, the decisions that pin it, and testable acceptance criteria someone can later pick up and build. The interview and summary need no repository policy, tracker setup, or issue. You converge through grilling, research, and prototypes within the session. Tracker publication and collaboration with `creating-issue`, `managing-projects`, or `orchestrating` are optional.
 
 ## Start
 
@@ -81,7 +81,7 @@ The exit criterion is an operator-confirmed converged summary recorded in the ch
 
 1. **Stop or save for later:** leave the summary in the chosen checkpoint and name its path or URL. A lasting standalone record may live at an operator-chosen path without an issue.
 2. **Fresh standalone session:** load `handoff` with the converged summary as Payload, or a link to its durable record, and the operator's next assignment as Next session. Continuing this interview uses `shaping <issue-or-slug>`; another assignment needs no tracker workflow.
-3. **Tracker-backed handoff, if chosen:** read [Tracker integration](TRACKER-INTEGRATION.md#handoffs) for `managing-projects` or `orchestrating`.
+3. **Tracker-backed handoff, if chosen:** read [Tracker integration](TRACKER-INTEGRATION.md#handoffs) for `creating-issue`, `managing-projects`, or `orchestrating`.
 4. **Build here:** only on the operator's explicit go-ahead. A standalone build needs no issue; when an existing issue governs the build, follow the tracker reference's [Implementation boundary](TRACKER-INTEGRATION.md#implementation-boundary).
 
 The handoff document's Suggested skills section points to the summary's own. A chosen handoff is complete only when its file exists and its path is shown in chat. Choosing a route is not the handoff itself.

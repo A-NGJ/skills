@@ -1,0 +1,3 @@
+interface:
+  display_name: "Creating Issue"
+  short_description: "Draft and publish a durable issue specification"

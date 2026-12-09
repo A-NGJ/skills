@@ -136,7 +136,7 @@ Expect a step-by-step example that shows why Git reports both kinds of changes a
 
 ## Find a skill
 
-- **Clarify an idea before writing code.** [`shaping`](skills/productivity/shaping/SKILL.md) turns a rough idea into a scoped task with testable acceptance criteria. Use [`roast-me`](skills/productivity/roast-me/SKILL.md) to challenge the choices behind an existing design.
+- **Clarify an idea before writing code.** [`shaping`](skills/productivity/shaping/SKILL.md) turns a rough idea into a scoped task with testable acceptance criteria, and [`creating-issue`](skills/engineering/creating-issue/SKILL.md) turns a scoped idea or conversation into a durable issue specification. Use [`roast-me`](skills/productivity/roast-me/SKILL.md) to challenge the choices behind an existing design.
 - **Make a focused, reviewable change.** [`clinical-change`](skills/productivity/clinical-change/SKILL.md) keeps the diff focused, [`commit`](skills/engineering/commit/SKILL.md) splits work into atomic commits, and [`pr`](skills/engineering/pr/SKILL.md) writes the pull request body.
 - **Evaluate incoming work, split plans into issues, and decide what's next.** [`managing-projects`](skills/engineering/managing-projects/SKILL.md) assesses issues, decomposes plans or oversized issues into dependency-ordered slices, manages dependencies and duplicates, and ranks next actions against competing priorities.
 - **Run an issue through implementation and review.** [`orchestrating`](skills/engineering/orchestrating/SKILL.md) takes one issue to a pull request. If you're moving between sessions yourself, use [`handoff`](skills/productivity/handoff/SKILL.md).
@@ -145,7 +145,7 @@ See the [skill reference](#skill-reference) for the full list. Some workflows ne
 
 ## Issue-tracker setup
 
-Run [`setup-engineering-skills`](skills/engineering/setup-engineering-skills/SKILL.md) once in the project where you'll use `orchestrating` or `managing-projects`. GitHub uses `gh`, GitLab uses `glab`, and a local Markdown tracker under `.scratch/` needs neither tracker CLI.
+Run [`setup-engineering-skills`](skills/engineering/setup-engineering-skills/SKILL.md) once in the project where you'll use `creating-issue`, `orchestrating`, or `managing-projects`. GitHub uses `gh`, GitLab uses `glab`, and a local Markdown tracker under `.scratch/` needs neither tracker CLI.
 
 Use `/setup-engineering-skills` in Claude Code, `/skill:setup-engineering-skills` in Pi, or ask your coding agent to load `setup-engineering-skills` by name. The skill proposes a project description based on the repo and asks you to confirm the setup before writing:
 
@@ -219,6 +219,7 @@ Skills are grouped by who they serve. Within each group, **operator-invoked** sk
 **Model-invoked**
 
 - **[commit](skills/engineering/commit/SKILL.md)**: Atomic commits with `type(scope):` subjects.
+- **[creating-issue](skills/engineering/creating-issue/SKILL.md)**: Drafts and publishes a durable issue specification from a scoped idea, conversation, or shaping summary, or reconciles confirmed requirements into an existing issue body.
 - **[pr](skills/engineering/pr/SKILL.md)**: Template for pull request bodies: summary, evidence, manual testing, merge danger.
 - **[model-routing](skills/engineering/model-routing/SKILL.md)**: Resolves a required repository model route per agent and tier before dispatch.
 
@@ -247,7 +248,7 @@ Skills are grouped by who they serve. Within each group, **operator-invoked** sk
 Use only the steps that fit your work:
 
 ```text
-shaping -> managing-projects -> orchestrating -> pull request
+shaping -> creating-issue (or managing-projects) -> orchestrating -> pull request
 ```
 
 ## How this differs from Matt's skills
@@ -263,7 +264,7 @@ These skills build on [mattpocock/skills](https://github.com/mattpocock/skills) 
 | `grill-with-docs` and `shaping` | `grill-with-docs` loads `grilling` and `domain-modeling`. | `shaping` adds research and prototypes, and ends in a converged summary. It works without a tracker. |
 | `implement-spec` and `orchestrating` | Works a whole spec as a task graph on one integration branch, with parallel implementer subagents in their own worktrees. | Works one issue sequentially on one shared worktree branch, with fresh reviewers, and ends at a pull request. |
 | Model selection | Not part of `implement-spec`'s dispatch. | `model-routing` selects a tier for every dispatch from `.model-routing.json`. |
-| Only here | | `model-routing`, `managing-projects`, `clinical-change`, `roast-me`, `explain` |
+| Only here | | `model-routing`, `creating-issue`, `managing-projects`, `clinical-change`, `roast-me`, `explain` |
 
 Use upstream's `implement-spec` when you want parallel throughput. Use `orchestrating` when you want a gated, sequential run.
 
@@ -290,4 +291,4 @@ GLOSSARY.md                      shared vocabulary for handoff documents and the
 
 MIT, see [`LICENSE`](LICENSE).
 
-`research`, `pr` and `handoff` are adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT, see `LICENSES/mattpocock-skills.txt`), and each carries a `metadata.upstream` entry in its frontmatter; `skills/engineering/managing-projects/ISSUE-DESCRIPTION.md` and `skills/engineering/managing-projects/DECOMPOSITION.md` also adapt issue-body and vertical-slicing guidance from the same repository under that license. The `pr` summary section comes from Dex Horthy's [`show-me`](https://github.com/humanlayer/humanlayer), described in `skills/engineering/pr/CREDITS.md`.
+`research`, `pr`, `handoff`, and `creating-issue` are adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT, see `LICENSES/mattpocock-skills.txt`), and each carries a `metadata.upstream` entry in its frontmatter; `skills/engineering/creating-issue/ISSUE-DESCRIPTION.md` and `skills/engineering/managing-projects/DECOMPOSITION.md` adapt issue-body and vertical-slicing guidance from the same repository under that license. The `pr` summary section comes from Dex Horthy's [`show-me`](https://github.com/humanlayer/humanlayer), described in `skills/engineering/pr/CREDITS.md`.
