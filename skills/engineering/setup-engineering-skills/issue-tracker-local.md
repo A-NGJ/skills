@@ -14,10 +14,12 @@ Issues and specs for this repo live as markdown files in `.scratch/`.
 _(Used by `/orchestrating`.)_
 
 - **State:** a `State:` line near the top of each issue file: `todo`, `in-progress`, or `done`.
+- **Assignee:** `none`.
 - **Branch naming:** `<type>/<issue-id>-<slug>`, type `feature` | `bugfix` | `hotfix`.
 - **Integration base:** `<integration-branch>` (the branch issue changes merge into).
 - **Create and link a branch:** create it from the integration base and record it as a `Branch:` line in the issue file.
 - **Pull request:** target the integration base when the repo has a remote that supports pull requests; otherwise report both branches for the operator to merge.
+- **Issue link:** `none`.
 - **On pull request open:** leave `State: in-progress`; the operator sets `State: done` after merging.
 
 ## When a skill says "publish to the issue tracker"

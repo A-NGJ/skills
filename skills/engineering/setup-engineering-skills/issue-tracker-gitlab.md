@@ -18,13 +18,15 @@ Infer the repo from `git remote -v`; `glab` does this automatically when run ins
 
 _(Used by `/orchestrating`. Keep one of the two state options and delete the other.)_
 
-- **State (board):** issue board `<name>`; in progress = list `<label backing the In Progress list>`. Moving a card is swapping that label.
-- **State (labels):** `todo`, `in-progress`. Swap with `glab issue update <number> --label in-progress --unlabel todo`. A closed issue is done; there is no `done` label.
+- **State (board):** issue board `<name>`; queued = `<label>`, in progress = `<label>`, on merge request open = `<label>` (or `leave` if unchanged). Move cards with `glab issue update <number> --label "<next>" --unlabel "<prev>"`.
+- **State (labels):** `todo`, `in-progress`. On start: `glab issue update <number> --label in-progress --unlabel todo`. Restore previous state by swapping back. A closed issue is done; there is no `done` label.
+- **Assignee:** Assign authenticated operator on start with `glab issue update <number> --assignee <username>` (unassign on revert with `--unassign` or `--assignee -<username>`). Replace with `none` to opt out of assignee management.
 - **Branch naming:** `<type>/<issue-id>-<slug>`, type `feature` | `bugfix` | `hotfix`.
 - **Integration base:** `<integration-branch>` (the branch issue changes merge into).
-- **Create and link a branch:** create it from the integration base and push it; the merge request's `Closes #<number>` links it to the issue.
-- **Merge request:** `glab mr create --source-branch <branch> --target-branch <integration-branch> --description "..."`, with `Closes #<number>` in the description.
-- **On merge request open:** board, leave the card; labels, remove `in-progress`.
+- **Create and link a branch:** create it from the integration base and push it; the merge request's **Issue link** links it to the issue.
+- **Merge request:** `glab mr create --source-branch <branch> --target-branch <integration-branch> --description "..."`.
+- **Issue link:** Start the MR description with `Closes #<number>` above `## Summary`.
+- **On merge request open:** board, move to `<label>` (or leave the card if no MR-open column is used); labels, `glab issue update <number> --unlabel in-progress`.
 
 ## When a skill says "publish to the issue tracker"
 

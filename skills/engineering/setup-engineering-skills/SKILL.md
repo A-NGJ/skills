@@ -29,13 +29,13 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `docs/agents/`: does this skill's prior output already exist?
 - `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
 - Is `managing-projects` installed? (a skill folder alongside this one, or in your available skills.) When it is installed on a label-capable tracker, inspect existing tracker labels (`gh label list` / `glab label list`, or ask if neither CLI is available) for workflow/readiness, category, or priority labels. Section B runs only when `managing-projects` is installed and existing workflow, category, or priority labels are present.
-- Is the `orchestrating` skill installed? This decides whether Section D runs. If it is, also check for a GitHub Project linked to the repo (`gh project list --owner <owner>`), existing `todo` / `in-progress` labels, and the documented branch naming and merge policy (`CONTRIBUTING.md`, `AGENTS.md`, `CLAUDE.md`, CI), plus test and check commands for Section E.
+- Is the `orchestrating` skill installed? This decides whether Section D runs. If it is, also check for a GitHub Project linked to the repo (`gh project list --owner <owner>` and, when one is found, its Status field and options via `gh project field-list <number> --owner <owner> --format json`), existing `todo` / `in-progress` labels, and the documented branch naming and merge policy (`CONTRIBUTING.md`, `AGENTS.md`, `CLAUDE.md`, CI), plus test and check commands for Section E.
 
 ### 2. Present findings and ask
 
 Summarise what's present and what's missing. Then take the sections in order. One section, one answer, then the next.
 
-Lead each section with the recommended answer so the user can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip the section entirely when exploration already settled it (Section B when no existing tracker labels warrant it).
+Lead each section with the recommended answer so the user can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip the section entirely when exploration already settled it (Section B when no existing tracker labels warrant it). When `docs/agents/issue-tracker.md` already exists, treat re-running as an incremental update: keep confirmed settings and prompt only for missing or changed entries unless the user asks to switch trackers or restart from scratch.
 
 **Project context.** Before Section A, ask these three questions one at a time, leading each with an answer suggested by repository evidence. Ask the user to confirm or correct it; where the repo leaves a gap, ask rather than inventing an answer.
 
@@ -57,9 +57,9 @@ Default posture: these skills were designed for GitHub. Read the hostname in the
 - **GitHub Enterprise Server**: same as GitHub, but on a self-hosted instance. `gh` doesn't always resolve a self-hosted host from the git remote the way it does for `github.com`, so every command needs `GH_HOST=<host>` set first. Ask for the hostname (e.g. `novonordisk.ghe.com`) and record it.
 - **GitLab**: issues live in the repo's GitLab Issues (uses the [`glab`](https://gitlab.com/gitlab-org/cli) CLI)
 - **Local markdown**: issues live as files under `.scratch/<feature>/` in this repo (good for solo projects or repos without a remote)
-- **Other** (Jira, Linear, etc.): ask the user to describe the workflow in one paragraph; the skill will record it as freeform prose
+- **Other** (Jira, Linear, etc.): ask the user to describe the tracker conventions in one paragraph; when Section D runs, Section D also captures the required **Workflow state** operations explicitly
 
-Record the choice in `docs/agents/issue-tracker.md`. Each GitHub and GitLab template carries a **Workflow state** section: keep it only when Section D runs, and delete it otherwise.
+Record the choice in `docs/agents/issue-tracker.md`. Each GitHub, GitLab, and local-markdown template carries a **Workflow state** section: keep it only when Section D runs, and delete it otherwise.
 
 **Section B: Label vocabulary.** Skip this section entirely unless `managing-projects` is installed and exploration found existing workflow/readiness, category, or priority labels on the tracker (local-markdown trackers and trackers without those labels need no `labels.md`).
 
@@ -77,11 +77,14 @@ Omit any tier whose labels don't exist in the tracker — don't invent labels th
 
 **Section C: Domain docs.** Single-GLOSSARY only: one `GLOSSARY.md` + `docs/adr/` at the repo root. Write it without asking — this variant of the skill has no multi-GLOSSARY or map layout to offer.
 
-**Section D: Workflow state.** Skip this section entirely if the `orchestrating` skill isn't installed. It fills the **Workflow state** section of `docs/agents/issue-tracker.md`, which `orchestrating` requires before it starts.
+**Section D: Workflow state.** Skip this section entirely if the `orchestrating` skill isn't installed. It fills the **Workflow state** section of `docs/agents/issue-tracker.md`, which `orchestrating` requires before it starts. Every required entry must be recorded explicitly — use `none` when an operation is opted out or unsupported by the tracker.
 
-- **State.** If exploration found a project board, propose recording it: its name or URL and its in-progress column. Otherwise propose the fallback labels `todo` and `in-progress`; a closed issue counts as done, so there is no `done` label. Create any missing fallback labels once the user confirms.
+- **State.** If exploration found a GitHub Project board, propose recording its runnable identifiers: project number, owner, project node ID, Status field name/ID, and option names/IDs for queued, in-progress, and optional PR-open column (such as `In Review`, or `leave` if unchanged on PR open), plus adding the issue with `gh project item-add` when not yet on the board. For a GitLab board, record the board name and the backing labels for queued, in-progress, and optional MR-open state. Otherwise propose the fallback labels `todo` and `in-progress`; a closed issue counts as done, so there is no `done` label. Create any missing fallback labels once the user confirms.
+- **Assignee.** On assignee-capable trackers (GitHub, GitLab, Other), propose auto-assigning the authenticated operator on start (and unassigning on local-end revert), or `none` to opt out of assignee management. On local markdown, record `none`.
 - **Branch naming.** If exploration found a documented convention, propose recording it. Otherwise propose the fallback `<type>/<issue-id>-<slug>`, where type is `feature`, `bugfix`, or `hotfix`.
 - **Integration base.** Propose the branch issue work merges into from the documented policy, or the verified repository default if no policy specifies one. For a local-only repository, confirm the local integration branch. Resolve conflicting evidence with the user and use the confirmed base consistently in the branch and PR instructions.
+- **Issue link.** Propose the PR/MR-to-issue linking rule: on GitHub and GitLab, starting the PR/MR body with `Closes #<number>` above `## Summary` (noting that GitHub auto-links and auto-closes via `Closes #<number>` only for merges into the repository default branch); on local markdown, `none`; on other trackers, ask for the tracker's linking syntax (such as a ticket key in the PR title/body) or `none`.
+- **Other trackers (Jira, Linear, etc.).** Prompt explicitly for every required **Workflow state** entry — **State** (queued, in-progress, and revert commands), **Assignee** (command or `none`), **Branch naming**, **Integration base**, **Create and link a branch**, **Pull request** / **Merge request**, **Issue link** (rule or `none`), and **On pull request open** / **On merge request open** — rather than leaving them to freeform prose.
 
 **Section E: Verification.** Skip this section entirely if the `orchestrating` skill isn't installed. Propose the targeted-test, full-suite, and static-check commands found in exploration (`package.json` scripts, `Makefile`, `pyproject.toml`, CI workflows, `CONTRIBUTING.md`), and ask for the full suite's typical duration and any environment needs or slow, flaky, or interfering fixtures. Record them in `docs/agents/verification.md`; specialists and reviewers run these instead of rediscovering them.
 
@@ -150,9 +153,9 @@ Then write the docs files using the seed templates in this skill folder as a sta
 - [domain.md](./domain.md): domain doc consumer rules, single-GLOSSARY layout
 - [verification.md](./verification.md): verification commands, only when Section E ran
 
-For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch using the user's description.
+For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch using the user's description, including the **Workflow state** entries confirmed in Section D when `orchestrating` is installed.
 
 ### 5. Done
 
-Tell the user the setup is complete and which engineering skills will now read from these files. Mention they can edit `docs/agents/*.md` directly later; re-running this skill is only necessary if they want to switch issue trackers or restart from scratch.
+Tell the user the setup is complete and which engineering skills will now read from these files. Mention they can edit `docs/agents/*.md` directly later, or re-run this skill to fill in missing **Workflow state** settings, update existing sections, or switch issue trackers.
 </content>
