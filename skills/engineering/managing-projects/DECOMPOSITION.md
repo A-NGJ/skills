@@ -38,7 +38,7 @@ Done when the operator approves the slice graph, or immediately after presenting
 
 When tracker or repository writes are in scope:
 
-1. **Draft bodies.** Run **Draft or reconcile issue bodies** (`ISSUE-DESCRIPTION.md`) to prepare one complete specification per approved slice, plus its proposed parent/blocking links, any policy-defined labels from `docs/agents/labels.md` (distinguishing labels that mean *spec complete* across all slices from labels that mean *unblocked now* on frontier slices only), and target tracker or file writes. Leave any source parent issue open and unmodified unless the operator explicitly approves changing or closing it.
+1. **Draft bodies.** Run **Draft or reconcile issue bodies** (via `creating-issue`) to prepare one complete specification per approved slice, plus its proposed parent/blocking links, any policy-defined labels from `docs/agents/labels.md` (distinguishing labels that mean *spec complete* across all slices from labels that mean *unblocked now* on frontier slices only), and target tracker or file writes. Leave any source parent issue open and unmodified unless the operator explicitly approves changing or closing it.
 2. **Confirm writes.** Present the exact specifications and side effects for approval under `WRITE-APPROVAL.md`.
 3. **Publish in dependency order.** Following `docs/agents/issue-tracker.md`, create blockers before dependents so blocking edges reference real identifiers:
    - **Local markdown tracker:** write one file per slice at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order (one slice per file, never a combined file), recording `Parent` (when applicable) and `Blocked by` in the body alongside any configured workflow state.
