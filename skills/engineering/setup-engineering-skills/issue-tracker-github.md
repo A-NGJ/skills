@@ -12,6 +12,7 @@ _(GitHub Enterprise Server only: prefix every `gh` command with `GH_HOST=<host>`
 - **Comment on an issue**: `gh issue comment <number> --body "..."`
 - **Apply / remove labels**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`
 - **Close**: `gh issue close <number> --comment "..."`
+- **Issue link**: Start the PR body with `Closes #<number>` above `## Summary`. GitHub auto-links and auto-closes via `Closes #<number>` only for merges into the repository default branch; for non-default bases, rely on the linked branch (`gh issue develop`) or link manually and close after merge.
 
 Infer the repo from `git remote -v`; `gh` does this automatically when run inside a clone.
 
@@ -26,7 +27,6 @@ _(Used by `/orchestrating`. Keep one of the two state options and delete the oth
 - **Integration base:** `<integration-branch>` (the branch issue changes merge into).
 - **Create and link a branch:** `gh issue develop <number> --name <branch> --base <integration-branch>`. Find a linked branch with `gh issue develop <number> --list`.
 - **Pull request:** `gh pr create --base <integration-branch> --head <branch> --title "..." --body-file <file>`.
-- **Issue link:** Start the PR body with `Closes #<number>` above `## Summary`. GitHub auto-links and auto-closes via `Closes #<number>` only for merges into the repository default branch; for non-default bases, rely on the linked branch (`gh issue develop`) or link manually and close after merge.
 - **On pull request open:** board, move to `<In Review>` (or leave the card if no PR-open column is used); labels, `gh issue edit <number> --remove-label in-progress`.
 
 ## When a skill says "publish to the issue tracker"

@@ -11,6 +11,7 @@ Issues and specs for this repo live as GitLab issues. Use the [`glab`](https://g
 - **Apply / remove labels**: `glab issue update <number> --label "..."` / `--unlabel "..."`. Multiple labels can be comma-separated or by repeating the flag.
 - **Close**: `glab issue close <number>`. `glab issue close` does not accept a closing comment, so post the explanation first with `glab issue note <number> --message "..."`, then close.
 - **Merge requests**: GitLab calls PRs "merge requests". Use `glab mr create`, `glab mr view`, `glab mr note`, etc., the same shape as `gh pr ...` with `mr` in place of `pr` and `note`/`--message` in place of `comment`/`--body`.
+- **Issue link**: Start the MR description with `Closes #<number>` above `## Summary`.
 
 Infer the repo from `git remote -v`; `glab` does this automatically when run inside a clone.
 
@@ -25,7 +26,6 @@ _(Used by `/orchestrating`. Keep one of the two state options and delete the oth
 - **Integration base:** `<integration-branch>` (the branch issue changes merge into).
 - **Create and link a branch:** create it from the integration base and push it; the merge request's **Issue link** links it to the issue.
 - **Merge request:** `glab mr create --source-branch <branch> --target-branch <integration-branch> --description "..."`.
-- **Issue link:** Start the MR description with `Closes #<number>` above `## Summary`.
 - **On merge request open:** board, move to `<label>` (or leave the card if no MR-open column is used); labels, `glab issue update <number> --unlabel in-progress`.
 
 ## When a skill says "publish to the issue tracker"

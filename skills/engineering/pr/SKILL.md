@@ -47,7 +47,7 @@ Use this template for writing the PR body:
 
 ## Sections
 
-Skip all preambles and keep prose brief. Preserve any issue-link line required above `## Summary` by the repo's tracker policy (such as `Closes #<number>`); it is not preamble. Use the user's domain language from `GLOSSARY.md`.
+Skip all preambles and keep prose brief. When the PR addresses an issue, check `docs/agents/issue-tracker.md` (if present) and apply its **Issue link** rule (for example, `Closes #<number>` above `## Summary` — this is not preamble); omit any issue link when **Issue link** is `none`. Use the user's domain language from `GLOSSARY.md`.
 
 ### Summary
 
