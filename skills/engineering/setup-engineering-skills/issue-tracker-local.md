@@ -8,6 +8,7 @@ Issues and specs for this repo live as markdown files in `.scratch/`.
 - The spec is `.scratch/<feature-slug>/spec.md`
 - Implementation issues are one file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`, never a single combined tickets file
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading
+- **Issue link:** `none`.
 
 ## Workflow state
 
@@ -19,7 +20,6 @@ _(Used by `/orchestrating`.)_
 - **Integration base:** `<integration-branch>` (the branch issue changes merge into).
 - **Create and link a branch:** create it from the integration base and record it as a `Branch:` line in the issue file.
 - **Pull request:** target the integration base when the repo has a remote that supports pull requests; otherwise report both branches for the operator to merge.
-- **Issue link:** `none`.
 - **On pull request open:** leave `State: in-progress`; the operator sets `State: done` after merging.
 
 ## When a skill says "publish to the issue tracker"
